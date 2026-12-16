@@ -1,0 +1,3207 @@
+<!doctype html>
+<html lang="zh-Hant-MO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061b1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>七滋之歌 · 慶澳門回歸二十七周年</title>
+  <style>
+:root {
+  --jade-950: #061b1a;
+  --jade-900: #092b29;
+  --jade-800: #0e413d;
+  --jade-700: #145a54;
+  --jade-600: #1b736b;
+  --cobalt-900: #102a46;
+  --cobalt-800: #173f69;
+  --cobalt-700: #1f558a;
+  --crimson-900: #59131a;
+  --crimson-800: #7c1c24;
+  --crimson-700: #9e2a2b;
+  --gold-200: #fbf1d6;
+  --gold-300: #f0dba6;
+  --gold-400: #d9b66c;
+  --gold-500: #ba8f45;
+  --gold-600: #8f6927;
+  --paper-50: #fdfbf7;
+  --paper-100: #faf5eb;
+  --paper-200: #f2e9d8;
+  --paper-line: #dfd2ba;
+  --ink-900: #142224;
+  --ink-700: #36474a;
+  --ink-500: #636f6c;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --font-sans: -apple-system, "PingFang TC", "SF Pro Text", "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-serif: "Songti TC", "STSongti-TC-Regular", "Hiragino Mincho ProN", "YuMincho", "Noto Serif TC", "STSong", "PMingLiU", Georgia, serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(25, 102, 94, 0.42), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 95% 100%, rgba(124, 28, 36, 0.24), transparent 65%),
+    var(--jade-950);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input { font: inherit; }
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 110ms ease-out, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 160ms ease;
+}
+button:active:not(:disabled) { transform: scale(0.975); }
+button:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2.5px solid var(--gold-400);
+  outline-offset: 3px;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+[hidden] { display: none !important; }
+
+/* ─── 外殼：寬屏與 iPad 橫屏全高精準置中 ─── */
+.shell {
+  position: relative;
+  width: min(1240px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ─── 頂部浮動列 ─── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(9, 43, 41, 0.64);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(240, 219, 166, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  color: var(--gold-200);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-mark { width: 28px; height: 28px; color: var(--gold-300); flex: none; }
+.brand-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand-title {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--gold-200);
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: rgba(240, 219, 166, 0.72);
+  white-space: nowrap;
+}
+
+.top-actions { display: flex; align-items: center; gap: 7px; }
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 219, 166, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-200);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.pill-btn:hover { background: rgba(240, 219, 166, 0.14); border-color: rgba(240, 219, 166, 0.55); }
+.pill-btn[aria-pressed="true"],
+.pill-btn[aria-expanded="true"] {
+  background: rgba(217, 182, 108, 0.24);
+  border-color: var(--gold-400);
+  color: #fff8e7;
+}
+
+/* ─── 場控與聲音設定抽屜（工作人員專用） ─── */
+.settings-drawer {
+  position: absolute;
+  z-index: 40;
+  top: 60px;
+  right: 22px;
+  width: min(370px, calc(100% - 32px));
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(10, 38, 37, 0.95);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(217, 182, 108, 0.44);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.54);
+  color: var(--gold-200);
+  transform-origin: top right;
+  animation: pop-in 200ms var(--ease-out) both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.drawer-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--gold-300);
+}
+.icon-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 219, 166, 0.3);
+  background: transparent;
+  color: var(--gold-200);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.drawer-group {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(240, 219, 166, 0.14);
+}
+.drawer-group:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+.drawer-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(251, 241, 214, 0.78);
+  margin-bottom: 6px;
+}
+.drawer-track {
+  font-size: 13px;
+  color: var(--gold-300);
+  font-weight: 600;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.drawer-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.drawer-status {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(251, 241, 214, 0.68);
+}
+.range-slider { width: 100%; height: 6px; accent-color: var(--gold-400); margin: 4px 0 8px; }
+.preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.preset-btn {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 219, 166, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gold-200);
+  font-size: 12px;
+  text-align: left;
+  line-height: 1.35;
+}
+.preset-btn small { display: block; font-size: 10.5px; color: rgba(251, 241, 214, 0.64); }
+.preset-btn[aria-pressed="true"] {
+  background: rgba(217, 182, 108, 0.24);
+  border-color: var(--gold-400);
+  color: #fff;
+}
+
+/* ─── 主展館卡片容器 ─── */
+.stage-panel {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--paper-100);
+  border: 1px solid rgba(217, 182, 108, 0.44);
+  box-shadow:
+    0 28px 76px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 250, 235, 0.25) inset;
+}
+.screen:not([hidden]) { animation: screen-enter 320ms var(--ease-out) both; }
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 首頁英雄主視覺（濠江碧玉 × 鎏金版畫） ─── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 36px 28px 36px;
+  text-align: center;
+  color: var(--gold-200);
+  background:
+    radial-gradient(ellipse 75% 72% at 50% 24%, rgba(28, 114, 104, 0.48), transparent 68%),
+    linear-gradient(165deg, #072726 0%, #0b3c39 48%, #072426 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(240, 219, 166, 0.22);
+  border-radius: 13px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-canvas, .hero-arch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-canvas { opacity: 0.72; }
+.hero-inner { position: relative; z-index: 3; max-width: 680px; margin: 0 auto; }
+
+.jubilee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 219, 166, 0.42);
+  background: rgba(124, 28, 36, 0.45);
+  color: var(--gold-200);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.jubilee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-400); }
+
+.hero-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 7.6vw, 94px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  color: #f4dfab;
+  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.35), 0 8px 26px rgba(0, 0, 0, 0.38);
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(251, 241, 214, 0.92);
+}
+
+.hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(240, 219, 166, 0.72);
+}
+.hero-meta-line { width: 26px; height: 1px; background: rgba(240, 219, 166, 0.36); }
+
+/* ─── 正統葡式青花瓷磚分隔帶 ─── */
+.azulejo-band {
+  height: 20px;
+  overflow: hidden;
+  border-top: 1.5px solid var(--gold-500);
+  border-bottom: 1.5px solid var(--gold-500);
+  background: var(--paper-100);
+}
+.azulejo-svg { display: block; width: 100%; height: 100%; }
+
+/* ─── 首頁內容區 ─── */
+.home-body {
+  padding: 22px 30px 22px;
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(26, 75, 124, 0.04), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(186, 143, 69, 0.07), transparent 70%),
+    var(--paper-100);
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink-900);
+}
+.section-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-500); }
+.edition-note {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--gold-600);
+  border-bottom: 1px solid rgba(186, 143, 69, 0.45);
+  padding-bottom: 4px;
+}
+
+/* ─── 三階難度卡片 ─── */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tier-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 20px 22px 17px;
+  border-radius: 17px;
+  border: 1px solid rgba(240, 219, 166, 0.35);
+  color: var(--gold-200);
+  box-shadow: 0 12px 28px rgba(10, 32, 34, 0.16);
+}
+.tier-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(240, 219, 166, 0.22);
+  border-radius: 11px;
+  pointer-events: none;
+}
+.tier-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(10, 32, 34, 0.24);
+}
+.tier-card.easy { background: linear-gradient(145deg, #115850 0%, #093535 100%); --tier-accent: #9fe7d2; }
+.tier-card.medium { background: linear-gradient(145deg, #1e5487 0%, #112d52 100%); --tier-accent: #b7dcff; }
+.tier-card.hard { background: linear-gradient(145deg, #982832 0%, #5c1420 100%); --tier-accent: #ffd0b0; }
+
+.tier-watermark {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-family: var(--font-serif);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 244, 214, 0.1);
+  pointer-events: none;
+}
+.tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--tier-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.tier-time {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-300);
+}
+.tier-card h3 {
+  margin: 12px 0 3px;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #fffaf0;
+}
+.tier-tagline { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: var(--tier-accent); }
+.tier-detail {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(251, 241, 214, 0.84);
+  flex: 1;
+}
+.tier-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(240, 219, 166, 0.22);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-300);
+}
+.tier-meta { font-size: 11.5px; font-weight: 600; color: rgba(251, 241, 214, 0.72); }
+
+/* 現場攤位三步規則列 */
+.booth-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 18px;
+  padding: 11px 16px;
+  border-radius: 13px;
+  background: var(--paper-50);
+  border: 1px solid var(--paper-line);
+  font-size: 13.5px;
+  color: var(--ink-700);
+}
+.booth-step { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--jade-800);
+  color: var(--gold-200);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.step-sep { color: var(--gold-500); font-weight: 700; }
+
+/* ─── 挑戰頁＆揭曉頁頁首 ─── */
+.game-head {
+  --head-a: #0e4c46;
+  --head-b: #08292b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 28px;
+  color: var(--gold-200);
+  background: linear-gradient(120deg, var(--head-a), var(--head-b));
+}
+#game[data-difficulty="medium"] .game-head { --head-a: #1c5082; --head-b: #102948; }
+#game[data-difficulty="hard"] .game-head { --head-a: #922630; --head-b: #51121c; }
+.reveal-head { --head-a: #86212b; --head-b: #0d3b38; }
+
+.head-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold-300);
+}
+.head-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 11px;
+  font-weight: 700;
+}
+.game-head h2 {
+  margin: 4px 0 2px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fffaf0;
+}
+.head-hint { margin: 0; font-size: 13px; color: rgba(251, 241, 214, 0.85); }
+
+.clock-cluster { display: flex; align-items: center; gap: 12px; }
+.clock-card {
+  min-width: 146px;
+  padding: 6px 18px;
+  border-radius: 14px;
+  background: rgba(6, 27, 26, 0.46);
+  border: 1px solid rgba(240, 219, 166, 0.4);
+  text-align: center;
+}
+.clock-label { font-size: 11px; letter-spacing: 0.14em; color: rgba(240, 219, 166, 0.82); }
+.clock-digits {
+  font-size: clamp(36px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff6dc;
+}
+.clock-card.urgent {
+  background: rgba(158, 42, 43, 0.94);
+  border-color: #ffd0b0;
+  animation: pulse-urgent 1s ease-in-out infinite;
+}
+@keyframes pulse-urgent {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 198, 160, 0.36); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 198, 160, 0); }
+}
+
+.timer-track { height: 6px; background: rgba(8, 28, 30, 0.88); }
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  will-change: transform;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+}
+.timer-bar.urgent { background: linear-gradient(90deg, #dc4343, #ffbe76); }
+
+/* ─── 挑戰頁主體（4 上 3 下完美對稱大字展板，iPad 橫屏一屏盡覽） ─── */
+.game-body, .review-body {
+  padding: 18px 26px 20px;
+  background: var(--paper-100);
+}
+.game-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 13px;
+  font-size: 13px;
+  color: var(--ink-500);
+}
+.game-toolbar strong { color: var(--ink-900); font-size: 14.5px; }
+
+.clue-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 13px;
+}
+.clue-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 17px;
+  min-height: 158px;
+  border-radius: 15px;
+  background: var(--paper-50);
+  border: 1.5px solid var(--paper-line);
+  box-shadow: 0 3px 10px rgba(20, 34, 36, 0.05);
+  animation: card-rise 300ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 32ms);
+}
+.clue-card:nth-child(5) { grid-column: 2 / span 2; }
+.clue-card:nth-child(6) { grid-column: 4 / span 2; }
+.clue-card:nth-child(7) { grid-column: 6 / span 2; }
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.clue-top { display: flex; align-items: center; justify-content: space-between; }
+.clue-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-200);
+  background: linear-gradient(145deg, var(--jade-700), var(--jade-900));
+  border: 1px solid rgba(240, 219, 166, 0.45);
+}
+#game[data-difficulty="medium"] .clue-num { background: linear-gradient(145deg, var(--cobalt-700), var(--cobalt-900)); }
+#game[data-difficulty="hard"] .clue-num { background: linear-gradient(145deg, var(--crimson-700), var(--crimson-900)); }
+
+.clue-badge {
+  font-size: 11px;
+  color: var(--ink-500);
+  letter-spacing: 0.08em;
+}
+.clue-text {
+  margin: 0;
+  font-size: clamp(16.5px, 1.65vw, 20.5px);
+  line-height: 1.54;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+#game[data-difficulty="medium"] .clue-text {
+  font-size: clamp(16px, 1.65vw, 20px);
+  line-height: 1.46;
+  font-weight: 500;
+}
+#game[data-difficulty="hard"] .clue-text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ─── 答案揭曉頁（與題目頁完全相同的 4 上 3 下空間映射，一眼對照實體卡！） ─── */
+.reveal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.reveal-controls h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink-900);
+}
+.reveal-sub { font-size: 13px; color: var(--ink-500); }
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 13px;
+}
+.answer-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 15px 13px;
+  border-radius: 15px;
+  background: var(--paper-50);
+  border: 1.5px solid var(--paper-line);
+  box-shadow: 0 4px 12px rgba(20, 34, 36, 0.05);
+  transition: transform 200ms var(--ease-out), border-color 180ms ease;
+}
+.answer-card:nth-child(5) { grid-column: 2 / span 2; }
+.answer-card:nth-child(6) { grid-column: 4 / span 2; }
+.answer-card:nth-child(7) { grid-column: 6 / span 2; }
+
+.answer-card.animate-in {
+  animation: card-rise 300ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.answer-card.just-revealed {
+  animation: flip-reveal 340ms var(--ease-spring) both;
+}
+@keyframes flip-reveal {
+  from { opacity: 0.35; transform: scale(0.94) translateY(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.answer-card.concealed {
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 174px;
+  background: linear-gradient(145deg, var(--jade-900), var(--jade-800));
+  border-color: rgba(240, 219, 166, 0.38);
+  color: var(--gold-200);
+}
+.answer-card.concealed:hover { transform: translateY(-2px); border-color: var(--gold-400); }
+
+.answer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ans-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(145deg, var(--crimson-700), var(--crimson-900));
+  color: var(--gold-200);
+  border: 1px solid rgba(240, 219, 166, 0.4);
+}
+.ans-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-600);
+  letter-spacing: 0.08em;
+}
+.answer-hero {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 8px;
+}
+.answer-hero svg { width: 62px; height: 62px; flex: none; }
+.ans-name {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 900;
+  color: var(--ink-900);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+.ans-en { font-size: 11px; color: var(--ink-500); margin-top: 2px; }
+.ans-clue {
+  margin: auto 0 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--paper-100);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-700);
+}
+
+/* ─── 共用按鈕與操作列 ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #eccd87, #bd8f40);
+  color: #1c1509;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(186, 143, 69, 0.32);
+}
+.btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--jade-700), var(--jade-900));
+  color: var(--gold-200);
+  border-color: rgba(240, 219, 166, 0.34);
+  box-shadow: 0 6px 16px rgba(9, 43, 41, 0.24);
+}
+.btn-secondary {
+  background: var(--paper-50);
+  border-color: #cfc0a3;
+  color: var(--ink-900);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--paper-200); }
+.btn-danger { background: var(--crimson-700); color: #fff6e8; }
+.btn-sm { min-height: 36px; padding: 6px 14px; font-size: 13px; border-radius: 10px; }
+
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-line);
+}
+.action-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.action-hint { font-size: 13px; color: var(--ink-500); }
+
+/* ─── 倒數準備幕與確認對話框 ─── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 23, 23, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ready-card {
+  text-align: center;
+  color: var(--gold-200);
+  width: min(360px, 90vw);
+  padding: 36px 24px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 35%, rgba(20, 90, 84, 0.56), rgba(7, 29, 29, 0.95));
+  border: 1px solid rgba(240, 219, 166, 0.42);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+.ready-mode-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(240, 219, 166, 0.14);
+  border: 1px solid rgba(240, 219, 166, 0.34);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.ready-num {
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(96px, 18vw, 148px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold-300);
+  animation: count-pop 320ms var(--ease-spring) both;
+}
+@keyframes count-pop {
+  from { opacity: 0.25; transform: scale(0.76); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ready-card p { margin: 6px 0 4px; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; }
+.ready-card small { display: block; margin-bottom: 18px; color: rgba(251, 241, 214, 0.72); font-size: 12.5px; }
+
+.dialog-card {
+  width: min(440px, 100%);
+  padding: 26px;
+  border-radius: 20px;
+  background: var(--paper-50);
+  border: 1.5px solid var(--gold-400);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  color: var(--ink-900);
+}
+.dialog-card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 22px; color: var(--crimson-800); }
+.dialog-card p { margin: 0 0 22px; font-size: 14px; line-height: 1.65; color: var(--ink-700); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.noscript-tip {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(158, 42, 43, 0.9);
+  border: 1px solid rgba(240, 219, 166, 0.45);
+  color: #fff6e5;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer {
+  text-align: center;
+  padding: 12px 8px 0;
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: rgba(240, 219, 166, 0.66);
+}
+
+/* ─── iPad 橫屏（1024×768 / 1180×820 / 矮屏筆電）一屏盡覽精調（零捲動！） ─── */
+@media (min-width: 860px) and (max-height: 840px) {
+  .shell { padding: 10px 18px 8px; }
+  .topbar { margin-bottom: 9px; padding: 6px 12px; }
+  .hero { padding: 24px 20px 24px; }
+  .hero-title { font-size: clamp(50px, 6.4vw, 76px); margin: 8px 0 4px; }
+  .hero-meta { margin-top: 9px; }
+  .azulejo-band { height: 16px; }
+  .home-body { padding: 16px 24px 16px; }
+  .home-header { margin-bottom: 12px; }
+  .section-title { font-size: 22px; }
+  .tier-card { padding: 15px 18px 13px; }
+  .tier-card h3 { font-size: 22px; margin: 9px 0 2px; }
+  .tier-detail { margin-bottom: 10px; font-size: 12px; }
+  .booth-steps { margin-top: 13px; padding: 9px 14px; font-size: 12.5px; }
+  .game-head { padding: 11px 22px; }
+  .game-head h2 { font-size: 26px; }
+  .clock-digits { font-size: 40px; }
+  .game-body, .review-body { padding: 13px 20px 14px; }
+  .game-toolbar, .reveal-controls { margin-bottom: 10px; }
+  .clue-grid, .answer-grid { gap: 10px; }
+  .clue-card { min-height: 136px; padding: 12px 14px; gap: 7px; }
+  .clue-num { width: 34px; height: 34px; font-size: 18px; }
+  .clue-text { font-size: clamp(15px, 1.55vw, 18.5px); line-height: 1.48; }
+  .answer-card { padding: 11px 12px 10px; }
+  .answer-card.concealed { min-height: 148px; }
+  .answer-hero svg { width: 52px; height: 52px; }
+  .ans-name { font-size: 21px; }
+  .ans-clue { font-size: 11.5px; padding: 6px 8px; }
+  .action-bar { margin-top: 12px; padding-top: 11px; }
+  .btn { min-height: 42px; padding: 8px 18px; font-size: 14px; }
+  .noscript-tip {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(158, 42, 43, 0.9);
+  border: 1px solid rgba(240, 219, 166, 0.45);
+  color: #fff6e5;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer { padding-top: 8px; }
+}
+
+/* ─── iPad 豎屏（768×1024）優雅兩欄＋第 7 卡居中 ─── */
+@media (max-width: 859px) {
+  .shell { justify-content: flex-start; padding: 12px 14px 16px; }
+  .tier-grid { grid-template-columns: 1fr; gap: 12px; }
+  .clue-grid, .answer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clue-card, .answer-card { grid-column: auto !important; }
+  .clue-card:nth-child(7), .answer-card:nth-child(7) {
+    grid-column: 1 / -1 !important;
+    max-width: calc(50% - 6.5px);
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* ─── 手機豎屏 ─── */
+@media (max-width: 600px) {
+  .topbar { padding: 7px 11px; }
+  .brand-sub, #fullscreenBtn { display: none; }
+  .pill-btn { padding: 0 10px; font-size: 12px; height: 32px; }
+  .hero { padding: 26px 14px 26px; }
+  .hero::before { inset: 8px; }
+  .hero-meta { font-size: 10px; letter-spacing: 0.12em; gap: 8px; white-space: nowrap; }
+  .hero-meta-line { width: 14px; }
+  .home-body, .game-body, .review-body { padding: 15px 13px 16px; }
+  .game-head { flex-direction: column; align-items: stretch; padding: 14px; }
+  .clock-cluster { justify-content: space-between; }
+  .clue-grid, .answer-grid { grid-template-columns: 1fr; }
+  .clue-card:nth-child(7), .answer-card:nth-child(7) { max-width: none; }
+  .clue-card { min-height: 0; }
+  .action-bar { flex-direction: column; align-items: stretch; }
+  .action-hint { display: none; }
+  .action-group { width: 100%; }
+  .action-group .btn, .action-bar > .btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-canvas { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, .settings-drawer, .overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--jade-900);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="noscript-tip" id="quicklookTip">
+      提示：目前環境未啟用互動腳本（例如 iPhone／iPad「檔案」快速預覽）。請點右上角分享圖示 →「在 Safari 中開啟」即可正常計時與遊玩。
+    </div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path d="M24 7C17.5 14.5 16.5 23.5 24 31C31.5 23.5 30.5 14.5 24 7Z" fill="currentColor"/>
+  <path d="M22.2 31.5C12.5 31.8 6.5 24.8 7.4 16.4C14.8 17.5 19.6 22.8 22.2 31.5Z" fill="currentColor" opacity=".88"/>
+  <path d="M25.8 31.5C35.5 31.8 41.5 24.8 40.6 16.4C33.2 17.5 28.4 22.8 25.8 31.5Z" fill="currentColor" opacity=".88"/>
+  <path d="M9 36.5Q24 33 39 36.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.5 40.5Q24 38 34.5 40.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+</svg></div>
+        <div class="brand-text">
+          <span class="brand-title">七滋之歌</span>
+          <span class="brand-sub">慶澳門回歸二十七周年 · 1999—2026</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="soundToggle" type="button" aria-pressed="false">♪ 聲音開啟</button>
+        <button class="pill-btn" id="settingsBtn" type="button" aria-expanded="false">場控與音樂</button>
+        <button class="pill-btn" id="fullscreenBtn" type="button">全螢幕</button>
+      </div>
+    </header>
+
+    <aside class="settings-drawer" id="settingsDrawer" hidden aria-label="場控與聲音設定">
+      <div class="drawer-head">
+        <h3>攤位場控與音樂</h3>
+        <button class="icon-close" id="closeSettingsBtn" type="button" aria-label="關閉設定">✕</button>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-label"><span>背景配樂（挑戰開始後播放）</span></div>
+        <p class="drawer-track" id="musicName">濠江清韻（原創古箏竹笛廳堂版）</p>
+        <div class="drawer-row">
+          <button class="pill-btn" id="previewMusicBtn" type="button" aria-pressed="false">試聽配樂</button>
+          <button class="pill-btn" id="chooseMusicBtn" type="button">本機音檔</button>
+          <button class="pill-btn" id="resetMusicBtn" type="button">恢復原創</button>
+          <button class="pill-btn" id="musicToggleBtn" type="button" aria-pressed="false">背景音樂：開</button>
+        </div>
+        <input id="musicFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
+        <p class="drawer-status" id="audioStatus" role="status">可選用已獲授權的《七子之歌》本機音檔（MP3 / WAV / M4A），完全離線運作。</p>
+      </div>
+
+      <div class="drawer-group">
+        <label class="drawer-label" for="musicVolRange"><span>配樂音量</span><span id="musicVolVal">42%</span></label>
+        <input class="range-slider" id="musicVolRange" type="range" min="0" max="100" value="42">
+        <label class="drawer-label" for="fxVolRange"><span>音效音量</span><span id="fxVolVal">72%</span></label>
+        <input class="range-slider" id="fxVolRange" type="range" min="0" max="100" value="72">
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-label"><span>三階計時節奏</span></div>
+        <div class="preset-grid" id="timePresetGrid"></div>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-label"><span>答案揭曉方式</span></div>
+        <div class="drawer-row">
+          <button class="pill-btn" id="revealInstantBtn" type="button" aria-pressed="true">一次全數揭曉</button>
+          <button class="pill-btn" id="revealStepBtn" type="button" aria-pressed="false">逐題拍案揭曉</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 1. 首頁（iPad 攤位主畫面） -->
+    <section class="stage-panel screen" id="home">
+      <div class="hero">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div id="heroArtMount"><svg class="hero-arch" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0d9a3" stop-opacity=".42"/>
+      <stop offset="72%" stop-color="#c9a25b" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#c9a25b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9a25b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f3dfae" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#c9a25b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#e8c882" stop-opacity=".15"/>
+      <stop offset="55%" stop-color="#135d58" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#072625" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="600" cy="200" rx="520" ry="220" fill="url(#haloGrad)"/>
+
+  <!-- 細緻同心弧線（靈感來自濠江大橋與蓮花光輪） -->
+  <g fill="none" stroke="url(#goldGlow)" stroke-width="1">
+    <path d="M120 420 A480 480 0 0 1 1080 420" opacity=".4"/>
+    <path d="M190 420 A410 410 0 0 1 1010 420" stroke-dasharray="3 8" opacity=".45"/>
+    <path d="M265 420 A335 335 0 0 1 935 420" opacity=".28"/>
+  </g>
+
+  <!-- 左側：大三巴牌坊精細建築剪影（巴洛克山牆、渦卷、五層立面與石階） -->
+  <g transform="translate(52, 94)" fill="none" stroke="url(#goldFade)" stroke-width="1.4" stroke-linejoin="round">
+    <!-- 十字頂飾與三角形巴洛克山牆 -->
+    <path d="M128 8V24M122 14H134"/>
+    <path d="M84 62L128 24L172 62Z"/>
+    <circle cx="128" cy="48" r="7"/>
+    <!-- 第四層（窄龕與小尖塔） -->
+    <path d="M74 62H182M82 62V102H174V62"/>
+    <path d="M116 102V78A12 12 0 0 1 140 78V102"/>
+    <path d="M74 102C60 100 56 88 64 78C70 71 76 74 82 80"/>
+    <path d="M182 102C196 100 200 88 192 78C186 71 180 74 174 80"/>
+    <!-- 第三層（三龕＋兩側渦卷與石獅小柱） -->
+    <path d="M44 102H212M54 102V162H202V102"/>
+    <path d="M114 162V124A14 14 0 0 1 142 124V162"/>
+    <path d="M72 152V126A9 9 0 0 1 90 126V152Z"/>
+    <path d="M166 152V126A9 9 0 0 1 184 126V152Z"/>
+    <path d="M44 162C26 158 24 138 38 128C45 123 50 126 54 132"/>
+    <path d="M212 162C230 158 232 138 218 128C211 123 206 126 202 132"/>
+    <!-- 第二層（五柱廊與窗龕） -->
+    <path d="M22 162H234M32 162V226H224V162"/>
+    <path d="M62 162V226M96 162V226M160 162V226M194 162V226"/>
+    <path d="M112 226V184A16 16 0 0 1 144 184V226"/>
+    <rect x="42" y="182" width="12" height="28" rx="6"/>
+    <rect x="74" y="182" width="12" height="28" rx="6"/>
+    <rect x="170" y="182" width="12" height="28" rx="6"/>
+    <rect x="202" y="182" width="12" height="28" rx="6"/>
+    <!-- 第一層基座與三拱門 -->
+    <path d="M14 226H242M24 226V296H232V226"/>
+    <path d="M108 296V250A20 20 0 0 1 148 250V296"/>
+    <path d="M48 296V260A14 14 0 0 1 76 260V296"/>
+    <path d="M180 296V260A14 14 0 0 1 208 260V296"/>
+    <!-- 大石階 -->
+    <path d="M4 304H252M-6 314H262M-16 325H272"/>
+  </g>
+
+  <!-- 右側：澳門海灣天際線（澳門旅遊塔與嘉樂庇／西灣大橋優雅弧線） -->
+  <g transform="translate(892, 76)" fill="none" stroke="url(#goldFade)" stroke-width="1.4" stroke-linejoin="round">
+    <!-- 旅遊塔細長塔身、觀景台與避雷針 -->
+    <path d="M158 10V78"/>
+    <path d="M152 78L158 58L164 78"/>
+    <path d="M142 114H174L168 96H148Z"/>
+    <path d="M134 126H182M138 134H178"/>
+    <path d="M144 114L138 126L144 142H172L178 126L172 114"/>
+    <path d="M148 142L134 316M168 142L182 316"/>
+    <path d="M158 142V316" opacity=".6"/>
+    <path d="M143 200H173M139 258H177" opacity=".55"/>
+    <!-- 西灣大橋雙塔與斜拉弧線 -->
+    <path d="M0 316H272"/>
+    <path d="M18 316Q76 250 134 316"/>
+    <path d="M46 290V316M76 283V316M106 290V316" opacity=".6"/>
+    <path d="M182 316Q226 272 268 316"/>
+    <!-- 鏡海水波 -->
+    <path d="M-20 330Q30 322 80 330T180 330T280 330" opacity=".6"/>
+    <path d="M10 344Q60 338 110 344T210 344T290 344" opacity=".35"/>
+  </g>
+</svg></div>
+        <div class="hero-inner">
+          <div class="jubilee-pill"><span class="jubilee-dot"></span>慶祝澳門回歸祖國二十七周年<span class="jubilee-dot"></span></div>
+          <h1 class="hero-title">七滋之歌</h1>
+          <p class="hero-subtitle">七味濠江　共慶回歸</p>
+          <div class="hero-meta">
+            <span class="hero-meta-line"></span>
+            <span>MACAO · 20 DEC 1999 — 20 DEC 2026</span>
+            <span class="hero-meta-line"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="azulejo-band" aria-hidden="true"><svg class="azulejo-svg" viewBox="0 0 1200 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="azulejoTile-0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#faf6ee"/>
+      <path d="M0 0H28V28H0Z" fill="none" stroke="#1a4b7c" stroke-opacity=".22" stroke-width=".7"/>
+      <path d="M14 2C16.5 7.5 20.5 11.5 26 14C20.5 16.5 16.5 20.5 14 26C11.5 20.5 7.5 16.5 2 14C7.5 11.5 11.5 7.5 14 2Z" fill="#1a4b7c" fill-opacity=".82"/>
+      <path d="M14 7.5C15.5 10.5 17.5 12.5 20.5 14C17.5 15.5 15.5 17.5 14 20.5C12.5 17.5 10.5 15.5 7.5 14C10.5 12.5 12.5 10.5 14 7.5Z" fill="#faf6ee"/>
+      <circle cx="14" cy="14" r="2.1" fill="#c9a25b"/>
+      <circle cx="0" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="0" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="28" fill="url(#azulejoTile-0)"/>
+</svg></div>
+
+      <div class="home-body">
+        <div class="home-header">
+          <div>
+            <h2 class="section-title">選擇挑戰難度</h2>
+            <p class="section-desc">七款澳門地道美食 · 210 條無劇透線索 · 每局隨機不重複</p>
+          </div>
+          <span class="edition-note">七味 · 三階 · 現場尋味</span>
+        </div>
+
+        <div class="tier-grid" id="tierGrid">
+          <button type="button" class="tier-card easy" data-tier="easy">
+            <span class="tier-watermark" aria-hidden="true">壹</span>
+            <div class="tier-head"><span class="tier-badge">一階 · 輕鬆體驗</span><span class="tier-time">01:00</span></div>
+            <h3>初品濠江</h3>
+            <p class="tier-tagline">直述食感 · 輕鬆辨認</p>
+            <p class="tier-detail">從外型、口感與招牌特色入手，文字明快地道，適合親子與初次體驗者。</p>
+            <div class="tier-foot"><span>開始挑戰 →</span><span class="tier-meta">每局隨機 7 味</span></div>
+          </button>
+          <button type="button" class="tier-card medium" data-tier="medium">
+            <span class="tier-watermark" aria-hidden="true">貳</span>
+            <div class="tier-head"><span class="tier-badge">二階 · 英文尋味</span><span class="tier-time">01:30</span></div>
+            <h3>尋味街巷</h3>
+            <p class="tier-tagline">簡易英文 · A1–A2</p>
+            <p class="tier-detail">以常見英文單字及簡短句子描述食材、外形與味道，適合基礎英文程度。</p>
+            <div class="tier-foot"><span>開始挑戰 →</span><span class="tier-meta">每局隨機 7 味</span></div>
+          </button>
+          <button type="button" class="tier-card hard" data-tier="hard">
+            <span class="tier-watermark" aria-hidden="true">參</span>
+            <div class="tier-head"><span class="tier-badge">三階 · 濠江雅集</span><span class="tier-time">02:00</span></div>
+            <h3>濠江雅集</h3>
+            <p class="tier-tagline">淺易文言 · 以文尋味</p>
+            <p class="tier-detail">以淺易文言短句描述美食，保留古文特色，不用生僻字、典故或長篇詩句。</p>
+            <div class="tier-foot"><span>開始挑戰 →</span><span class="tier-meta">每局隨機 7 味</span></div>
+          </button>
+        </div>
+
+        <div class="booth-steps" aria-label="遊戲玩法">
+          <span class="booth-step"><span class="step-num">1</span>閱讀七道美食提示</span>
+          <span class="step-sep" aria-hidden="true">·</span>
+          <span class="booth-step"><span class="step-num">2</span>將實體數字牌放到對應圖片卡</span>
+          <span class="step-sep" aria-hidden="true">·</span>
+          <span class="booth-step"><span class="step-num">3</span>確認或時間到後揭曉答案</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 挑戰進行頁（4 上 3 下大字展板） -->
+    <section class="stage-panel screen" id="game" hidden data-difficulty="easy">
+      <div class="game-head">
+        <div>
+          <div class="head-kicker">
+            <span>七滋之歌</span>
+            <span class="head-tag" id="gameTierBadge">一階 · 輕鬆體驗</span>
+          </div>
+          <h2 id="gameModeTitle">初品濠江</h2>
+          <p class="head-hint" id="gameModeHint"></p>
+        </div>
+        <div class="clock-cluster">
+          <button class="pill-btn" id="pauseBtn" type="button">暫停計時</button>
+          <div class="clock-card" id="clockCard">
+            <div class="clock-label" id="clockLabel">剩餘時間</div>
+            <div class="clock-digits" id="clockDigits" role="timer">01:30</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-track" id="timerTrack"><div class="timer-bar" id="timerBar"></div></div>
+
+      <div class="game-body">
+        <div class="game-toolbar">
+          <strong>閱讀七道提示 · 在桌面實體卡完成配對</strong>
+          <span>每個編號只對應一款澳門美食</span>
+        </div>
+
+        <div class="clue-grid" id="clueGrid"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-secondary" id="quitBtn" type="button">← 返回首頁</button>
+          <span class="action-hint">完成實體配對後，點擊右側按鈕立即揭曉答案</span>
+          <button class="btn btn-gold" id="finishBtn" type="button">確認配對 · 揭曉答案</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 七味揭曉頁（與題目相同 4 上 3 下對位，一眼核對實體卡） -->
+    <section class="stage-panel screen" id="review" hidden>
+      <div class="game-head reveal-head">
+        <div>
+          <div class="head-kicker"><span id="reviewKicker">初品濠江</span></div>
+          <h2>七味揭曉 · 本局正解</h2>
+          <p class="head-hint" id="reviewStatus"></p>
+        </div>
+        <div class="jubilee-pill">蓮城同慶 · 七滋圓滿</div>
+      </div>
+
+      <div class="azulejo-band" aria-hidden="true"><svg class="azulejo-svg" viewBox="0 0 1200 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="azulejoTile-0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#faf6ee"/>
+      <path d="M0 0H28V28H0Z" fill="none" stroke="#1a4b7c" stroke-opacity=".22" stroke-width=".7"/>
+      <path d="M14 2C16.5 7.5 20.5 11.5 26 14C20.5 16.5 16.5 20.5 14 26C11.5 20.5 7.5 16.5 2 14C7.5 11.5 11.5 7.5 14 2Z" fill="#1a4b7c" fill-opacity=".82"/>
+      <path d="M14 7.5C15.5 10.5 17.5 12.5 20.5 14C17.5 15.5 15.5 17.5 14 20.5C12.5 17.5 10.5 15.5 7.5 14C10.5 12.5 12.5 10.5 14 7.5Z" fill="#faf6ee"/>
+      <circle cx="14" cy="14" r="2.1" fill="#c9a25b"/>
+      <circle cx="0" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="0" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="28" fill="url(#azulejoTile-0)"/>
+</svg></div>
+
+      <div class="review-body">
+        <div class="reveal-controls">
+          <div>
+            <h3>編號 1 至 7 對應美食</h3>
+          </div>
+          <div class="action-group" id="stepRevealActions" hidden>
+            <button class="btn btn-sm btn-gold" id="revealNextBtn" type="button">揭曉下一題</button>
+            <button class="btn btn-sm btn-secondary" id="revealAllBtn" type="button">全部揭曉</button>
+          </div>
+        </div>
+
+        <div class="answer-grid" id="answerGrid"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-secondary" id="backHomeBtn" type="button">← 返回首頁</button>
+          <div class="action-group">
+            <button class="btn btn-secondary" id="replayBtn" type="button">再玩本階</button>
+            <button class="btn btn-gold" id="nextTierBtn" type="button">挑戰下一階 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">蓮城同慶　·　濠江同心　·　以味傳情</footer>
+  </main>
+
+  <!-- 準備倒數遮罩 -->
+  <div class="overlay" id="readyOverlay" hidden>
+    <div class="ready-card">
+      <span class="ready-mode-pill" id="readyModePill">初品濠江</span>
+      <span class="ready-num" id="readyNumber">3</span>
+      <p>準備尋味濠江</p>
+      <small>倒數結束後隨即開席計時</small>
+      <button class="pill-btn" id="readyCancelBtn" type="button">取消返回</button>
+    </div>
+  </div>
+
+  <!-- 結束確認對話框 -->
+  <div class="overlay" id="modalOverlay" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary btn-sm" id="modalCancel" type="button">繼續挑戰</button>
+        <button class="btn btn-danger btn-sm" id="modalConfirm" type="button">確認返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(() => {
+'use strict';
+// 澳門回歸二十七周年 · 《七滋之歌》旗艦版題庫
+// 結構：7 款地道美食 × 3 階難度（easy / medium / hard）× 10 條 = 210 條
+// 難度設計規範：
+// - easy（初品濠江）：直觀呈現外觀、口感與招牌特色，流暢自然，一讀即懂。
+// - medium（尋味街巷）：A1–A2 為目標，使用短句與常見詞，可提示核心食材，不直呼完整菜名。
+// - hard（濠江雅集）：淺易文言短句，可直接提示食材及外形，不使用生僻典故。
+
+const FOODS = [
+  {
+    id: 'egg-tart',
+    name: '葡撻',
+    en: 'Pastel de Nata',
+    tag: '路環名點',
+    origin: '源自葡國修道院古方，上世紀八十年代末在澳門路環經英籍餅師改良，以焦糖虎斑與千層牛油酥皮蜚聲國際。',
+    easy: [
+      '圓形千層酥皮托着金黃蛋奶餡，出爐時表面帶有招牌焦糖斑點。',
+      '路環餅店最負盛名的烘焙點心，外皮香脆掉屑，內餡軟滑燙口。',
+      '掌心大小的圓杯西點，咬開鬆化酥殼，隨即湧出濃郁蛋奶甜香。',
+      '用摺疊起酥皮盛載甜蛋漿高溫焗製，面層微焦、中心嫩如布丁。',
+      '澳門街頭飄香的經典葡式茶點，外酥內滑，趁熱品嚐最為迷人。',
+      '金燦燦的蛋奶餡烤出深褐色焦紋，坐落在層層分明的圓形酥盞裡。',
+      '每逢出爐便排起長龍的澳門甜點，既有牛油酥香，又有焦糖奶味。',
+      '無須刀叉即可手拿享用的烘焙小點，酥皮清脆，奶黃內心細滑香甜。',
+      '從葡國傳入並在澳門發揚光大的圓形撻點，表面焦斑正是火候標記。',
+      '外圈一層層酥脆起沙，中央是香濃滑溜的金黃焗蛋奶，甜而不膩。'
+    ],
+    medium: [
+      "It is a small round snack. It has eggs and milk inside.",
+      "It is yellow on top, with small brown spots. It tastes sweet.",
+      "It looks like a small cup. It is soft inside and crisp outside.",
+      "People bake it in an oven. The sweet yellow middle is made with eggs.",
+      "It has a round, crisp outside and a soft egg filling.",
+      "This sweet snack is often sold in cake shops in Coloane. It has a yellow centre.",
+      "It is small and round. The top is brown in some places.",
+      "It has many thin layers outside and a sweet, soft middle.",
+      "You can hold this little cake in one hand. Its egg filling is yellow.",
+      "It comes from Portugal. It has a sweet egg and milk filling."
+    ],
+    hard: [
+      "以蛋與奶為餡，外脆而內柔。",
+      "形如小杯，內盛金黃之蛋奶。",
+      "入爐而烤，面有焦斑，味甜。",
+      "外皮多層，內餡香甜而軟。",
+      "其形圓小，蛋奶之香甚濃。",
+      "路環多售此點，面黃而微焦。",
+      "外為酥皮，內為甜餡，熱食尤佳。",
+      "以麵粉作皮，以蛋奶作餡。",
+      "此點源自葡國，外脆內滑。",
+      "掌中小圓點，面有焦色，內味甘甜。"
+    ]
+  },
+  {
+    id: 'pork-chop-bun',
+    name: '豬扒包',
+    en: 'Pork Chop Bun',
+    tag: '街坊招牌',
+    origin: '澳門茶餐廳與氹仔老檔的國民級美食，講究炭烤外脆內軟的「豬仔包」，單純夾入醃製香煎的厚切帶骨豬扒，不添繁複醬料。',
+    easy: [
+      '將香脆烘熱的澳門豬仔包橫剖，夾入一整塊厚切醃製香煎豬扒。',
+      '澳門茶餐廳與氹仔老檔的必點鹹食，外皮脆口、肉排多汁，拿在手裡就能吃。',
+      '不靠生菜番茄或厚重醬汁，只憑酥脆麵包與惹味煎豬扒便撐起全場。',
+      '外殼烘得微焦香脆的長圓形麵包，中間探出一大塊香氣四溢的煎豬扒。',
+      '下午茶時段配一杯凍奶茶最對味，咬下去同時嚐到麥香與醃肉鮮汁。',
+      '麵包外脆內軟並略吸肉汁，夾着剛離鑊、邊緣微焦的厚實香煎豬排。',
+      '澳門極具代表性的手持鹹點，常保留骨邊筋膜，嚼起來特別香口。',
+      '外形樸實卻份量十足，把熱辣辣的煎豬扒夾進現烤脆皮麵包裡直接享用。',
+      '走進官也街或老式冰室，總能看見食客雙手捧着這份麵包夾肉大快朵頤。',
+      '沒有花哨配菜的經典街頭名物，脆包配厚肉，簡單直接卻令人回味。'
+    ],
+    medium: [
+      "It is bread with a big piece of pork in the middle.",
+      "The bread is crisp. The fried pork inside is hot and soft.",
+      "You can eat it with your hands. There is a large piece of meat between the bread.",
+      "It is a popular snack in Taipa. It has fried pork inside bread.",
+      "Cut some bread in half and put a piece of fried pork inside.",
+      "It looks like a sandwich, with one large piece of pork in it.",
+      "The meat is sometimes bigger than the bread. It tastes salty.",
+      "People often eat this bread with hot pork at tea time.",
+      "It has warm bread on both sides and fried meat in the middle.",
+      "There is no rice in this snack. It is bread filled with pork."
+    ],
+    hard: [
+      "剖麵包為二，夾以煎豬肉。",
+      "外為脆包，內藏大片豬肉。",
+      "以手持而食，包中有熱肉。",
+      "麵包夾肉，肉香而皮脆。",
+      "氹仔常見此食，包內夾煎肉。",
+      "先煎豬肉，再置於麵包之中。",
+      "兩片麵包之間，有厚肉一片。",
+      "肉大而包小，入口外脆內軟。",
+      "無須刀叉，以手持包食肉。",
+      "茶店午間多售之，熱包夾豬肉。"
+    ]
+  },
+  {
+    id: 'beef-jerky',
+    name: '牛肉乾',
+    en: 'Macau Beef Jerky',
+    tag: '大三巴手信',
+    origin: '澳門手信街沿途炭火現烤的代表性肉脯，經秘製香料醃漬後慢烘收水，分為原味、沙爹、黑椒、辣味等，越嚼越見肉香。',
+    easy: [
+      '把精選牛肉切片醃製後慢火烘烤至收水，色澤紅潤、鹹甜惹味且極有嚼勁。',
+      '逛大三巴手信街時店員最愛剪一小塊請你試吃的肉類零食，炭香撲鼻。',
+      '有原味、沙爹、黑椒及微辣等多種口味，用牛肉慢烘製成，適合邊走邊嚼。',
+      '水分收得恰到好處的棕褐色牛肉片，肉質緊實帶油光，常裝袋帶回家作伴手禮。',
+      '不同於剛煎好的熱肉排，這款牛肉小食經調味與烘焙乾燥，越嚼越香濃。',
+      '手信舖櫥窗裡整疊擺放的炭烤牛肉片，店員拿大剪刀現剪現秤，香氣滿街。',
+      '選用牛肉加秘製香料醃透後烤製，鹹中帶甜，是澳門人從小吃到大的經典零嘴。',
+      '無須配飯亦不用加熱，撕開油紙袋便能慢慢咀嚼的濃味牛肉手信。',
+      '表面泛着微亮蜜汁光澤，纖維分明耐咀嚼，是最具代表性的澳門牛肉伴手禮。',
+      '從街頭老字號到旅客行李箱都少不了它，以厚實牛肉慢烤而成，香氣持久。'
+    ],
+    medium: [
+      "It is dried beef. It is brown and takes time to chew.",
+      "This snack is made from thin pieces of beef. It can taste sweet and salty.",
+      "People buy these dry meat slices in gift shops in Macao.",
+      "It is made from beef, but you do not need to cook it again.",
+      "Shops often cut this dried meat into small pieces for you to try.",
+      "It is a brown, dry meat snack. Some kinds are hot and spicy.",
+      "The beef is cut into pieces and cooked until much of the water is gone.",
+      "You can take this dried beef home as a gift from Macao.",
+      "It is not fresh meat. It is a flat, dry snack that you chew.",
+      "This meat snack comes from a cow. It is sold in bags."
+    ],
+    hard: [
+      "取牛肉切片，烤之至乾。",
+      "其色深紅，久嚼而味香。",
+      "牛肉去水而成，可久藏。",
+      "手信店多售此乾肉，味鹹而甜。",
+      "肉切成薄片，以火慢烤。",
+      "不用再煮，取乾肉便可食。",
+      "以牛之肉製成，色褐而耐嚼。",
+      "店人以剪刀分肉片，供客試食。",
+      "其肉乾而有味，常裝袋送人。",
+      "牛肉烤後水少，愈嚼愈香。"
+    ]
+  },
+  {
+    id: 'almond-cake',
+    name: '杏仁餅',
+    en: 'Macau Almond Cake',
+    tag: '炭燒古餅',
+    origin: '澳門百年餅家經典手信，實際上以細磨綠豆粉為基底，填入木雕餅模壓實敲出，再經炭火慢焙而成，鬆化甘香。',
+    easy: [
+      '澳門最具代表性的傳統手信糕餅，常以綠豆粉壓模烘焙，帶香濃杏仁味且入口鬆化。',
+      '餅面印有精緻花紋或字樣的圓形乾餅，輕輕一咬便在口中酥散，滿嘴豆香與果仁香。',
+      '師傅用木頭餅模拍打壓實、敲出成形的傳統小餅，常配有果仁碎或肉心夾餡。',
+      '裝在懷舊鐵罐或紅色禮盒裡的澳門手信，吃時記得配一口清茶，免得粉鬆黏喉。',
+      '名字雖有果仁二字，但傳統餅底其實是用幼細綠豆粉製作，炭燒起來份外甘香。',
+      '手信店現場常見師傅一邊填粉一邊「篤篤」敲模，烤好的圓餅酥鬆易碎、香氣四溢。',
+      '圓圓厚實的一枚傳統中式糕點，咬落粉粉酥酥，沒有流心濕餡卻勝在乾爽清甜。',
+      '大三巴一帶老餅家的鎮店之寶，入口即化為細粉，夾雜爽脆果仁粒的香氣。',
+      '歷史逾百年的澳門招牌乾點，表面有立體模印，既適合送禮也適合當茗茶小點。',
+      '以綠豆粉與糖油拌勻壓模焗熟，色澤淡黃、質地酥鬆，是家家戶戶熟悉的澳門味道。'
+    ],
+    medium: [
+      "It is a small, dry, round cookie made with bean flour and nuts.",
+      "This round cookie breaks into small pieces in your mouth. It smells of nuts.",
+      "It is a light yellow cookie with a pattern on top.",
+      "People press bean flour into a round shape and bake it.",
+      "It is a dry, sweet cookie often sold in gift boxes.",
+      "This round cookie has a nut taste. It goes well with tea.",
+      "It is made with green bean flour. It turns into small dry pieces when you eat it.",
+      "Look at the top of this round cookie. There are flowers or words on it.",
+      "It is a thick, round cookie. It can have small pieces of nuts inside.",
+      "Macao gift shops sell this pale yellow cookie. It is dry and easy to break."
+    ],
+    hard: [
+      "以綠豆粉為主，壓成圓形而烤。",
+      "其形圓厚，面有花紋，入口易碎。",
+      "圓餅色淡黃，食之有杏仁香。",
+      "以木模印花，烤成乾香小餅。",
+      "此餅鬆而易碎，宜與茶同食。",
+      "以豆粉與糖製之，味甘而乾。",
+      "手信店常售之，圓形而有果仁香。",
+      "餅面有字，內有豆粉與果仁。",
+      "用木模壓粉成形，出爐香濃。",
+      "其餅乾鬆，輕咬即碎，多作手信。"
+    ]
+  },
+  {
+    id: 'egg-waffle',
+    name: '雞蛋仔',
+    en: 'Egg Waffle',
+    tag: '蜂巢街香',
+    origin: '港澳街頭歷久不衰的現製小食，將蛋漿麵糊注入雙面蜂巢狀鐵模翻烤，出爐時金黃鼓脹，外脆內軟，可逐粒掰開同享。',
+    easy: [
+      '將香甜蛋漿倒入佈滿圓形凹洞的鐵模翻烤，成品是一大片相連的金黃色小圓球。',
+      '港澳街頭最受歡迎的現烤甜食，可以一粒粒撕下來吃，外層香脆、中間軟綿。',
+      '外形像幾十顆迷你小雞蛋整齊排在一起，捧在紙袋裡還散發着熱騰騰的蛋香與奶香。',
+      '雙面鐵模合起烘烤幾分鐘便出爐，老闆還會用小風扇吹涼一會兒讓外皮更脆。',
+      '邊緣薄脆焦香、一顆顆圓泡裡頭鬆軟彈牙，是放學後與朋友分着吃的經典街頭美味。',
+      '由雞蛋、麵粉和淡奶調成糊狀烤製而成，看起來就像一張金黃色的立體蜂巢網。',
+      '剛離模時香氣能飄過半條街，趁熱逐粒掰開享用，脆邊與軟心一次滿足。',
+      '不是單獨一塊塊的小餅，而是數十粒圓鼓鼓的蛋香小球緊密相連成一整片。',
+      '街角小檔前總有人捧着牛皮紙袋排隊，只為這份現點現烤、咔滋作響的金色圓泡點心。',
+      '原味濃郁香甜，亦可加入朱古力或抹茶變化，標誌性的連珠圓球外形一看便認得出。'
+    ],
+    medium: [
+      "It is sweet and has many small round balls joined together.",
+      "It is made with eggs and flour. It looks like a group of little balls.",
+      "This hot snack is yellow. You can pull off one small ball at a time.",
+      "People cook it between two hot metal plates with many round holes.",
+      "It looks like many little eggs joined together. It is sweet and warm.",
+      "It is one big piece with many round parts. The outside is crisp.",
+      "You can share it with friends by breaking off the little round parts.",
+      "Eggs and flour are mixed and cooked into a sheet of golden balls.",
+      "It comes in a paper bag and has many small, soft balls joined together.",
+      "This street snack is made in a hot pan with round holes. It smells of eggs."
+    ],
+    hard: [
+      "以蛋與麵粉為漿，烤成連珠之形。",
+      "數十小圓球相連，色黃而味甜。",
+      "形似小蛋相連，外脆而內軟。",
+      "用有圓孔之鐵模烤之，成片而食。",
+      "蛋漿入模，受熱而成許多圓球。",
+      "其形如蜂巢，可逐粒分而食之。",
+      "一片多球，趁熱食之甚香。",
+      "雙鐵模合而烤，出之金黃成片。",
+      "街頭常售此甜點，圓球相連。",
+      "有蛋香，形如連珠，可與友分食。"
+    ]
+  },
+  {
+    id: 'bacalhau',
+    name: '馬介休',
+    en: 'Bacalhau',
+    tag: '土生葡韻',
+    origin: '葡語「Bacalhau」音譯，指以海鹽醃製風乾的大西洋鱈魚。葡人傳說它有 365 種煮法，在澳門最經典是炸馬介休球與西洋炒薯絲。',
+    easy: [
+      '葡國菜最具代表性的鹽漬鱈魚，烹調前通常要浸水去鹹，在澳門常炸成金黃魚球。',
+      '名字來自葡語音譯的醃製海魚，拆成魚絲後與薯仔、洋蔥同炒或搓丸油炸皆宜。',
+      '澳門葡國餐廳必點食材，以海鹽醃製保存的鱈魚，口感獨特、鹹鮮濃郁。',
+      '大航海時代流傳下來的鹽漬鱈魚料理，在澳門街頭最常見的吃法是外酥內軟的炸魚球。',
+      '它不是即劏即煮的鮮魚，而是經過鹽醃脫水的鱈魚，下鍋前得反覆換水減淡鹹味。',
+      '澳門土生葡菜的靈魂海鮮，可做成炸馬介休球、焗馬介休或炒馬介休薯絲。',
+      '把去鹹後的鹽漬鱈魚肉拆碎，拌入綿密薯蓉與香草炸至金黃，咬開鮮香燙口。',
+      '源自葡萄牙卻在澳門落地生根的鹹鱈魚，據說當地人有超過三百種烹調方式。',
+      '在七道澳門美食之中，唯一來自遙遠北大西洋的葡式海產食材，味道鹹香鮮明。',
+      '色澤金黃的炸球外酥內綿，裡頭絲絲分明、帶着海洋鹹香的主角正是這種葡式醃鱈魚。'
+    ],
+    medium: [
+      "It is fish from Portugal. People keep it in salt.",
+      "This fish is very salty. Put it in water before cooking it.",
+      "People often mix this salty fish with potatoes and fry it into small balls.",
+      "It is a kind of dried fish. It is often used in Portuguese food.",
+      "The fish is kept in salt so it can last a long time.",
+      "This white fish can be made into small fried balls with potatoes.",
+      "Before cooking this salty fish, people wash it in water to remove salt.",
+      "It comes from the sea. People dry it with salt and cook it later.",
+      "In Macao, you can eat this salty fish in Portuguese restaurants.",
+      "This is a fish dish, not a sweet snack. It is often fried with potatoes."
+    ],
+    hard: [
+      "以鹽醃海魚，食前須浸水。",
+      "此魚源自葡國，味鹹而香。",
+      "魚肉與薯蓉相合，炸成小丸。",
+      "先以鹽藏魚，後以水去鹹。",
+      "其魚肉色白，常與薯仔同煮。",
+      "此乃葡菜之鹹魚，亦可油炸。",
+      "海魚以鹽保存，久放而不易壞。",
+      "取鹹魚浸水，再拆肉而煮。",
+      "魚肉拌薯而炸，外脆而內軟。",
+      "澳門葡菜常用此魚，先醃後煮。"
+    ]
+  },
+  {
+    id: 'moroccan-chicken-rice',
+    name: '摩洛雞飯',
+    en: 'Macau Spiced Chicken Rice',
+    tag: '茶記名飯',
+    origin: '澳門老式茶餐廳極具本土特色的香料雞肉碟頭飯，以黃薑、咖喱及多種南洋與葡式香料熬製濃郁微辣或帶椰香的醬汁，淋於白飯與嫩雞之上，飽肚惹味。',
+    easy: [
+      '澳門老式茶餐廳招牌碟頭飯，嫩滑雞肉配白飯，再淋滿帶香料與椰香的濃郁醬汁。',
+      '在七款澳門美食中唯一一道熱騰騰的飽肚正餐，以雞肉、白米飯和秘製香料濃汁見稱。',
+      '將帶黃薑、咖喱或椰奶氣息的秘製醬汁澆在雞件與白飯上，用匙羹拌着吃特別開胃。',
+      '澳門茶記獨有的特色雞肉飯，醬汁融合葡式與南洋香料風味，香濃微辛而不嗆喉。',
+      '一碟端上桌香氣撲鼻，飽滿白飯吸滿金黃濃稠的香料雞汁，是本地街坊的午餐愛選。',
+      '別把這道熱食當成零食手信，它可是有肉、有飯、有濃汁的澳門地道雞肉正餐。',
+      '各家茶餐廳秘方略有不同，有的椰香濃厚、有的辛香微辣，但都離不開嫩雞配白飯的經典組合。',
+      '用多種異域香料慢熬而成的金黃醬汁包裹雞肉，淋在熱白飯上，每一口都濃郁下飯。',
+      '結合澳門中西海港交匯的飲食特色，把香料濃汁、滑溜雞件與白米飯匯於一碟。',
+      '午餐想吃得飽足又惹味，點這碟淋滿特色香料醬汁的澳門雞肉飯準沒錯。'
+    ],
+    medium: [
+      "It is a hot meal with chicken, white rice and yellow sauce.",
+      "People eat this dish for lunch. It has chicken and a thick sauce on rice.",
+      "It has white rice with pieces of chicken and a yellow curry sauce.",
+      "This is a full meal, not a snack. It has rice, meat and a warm sauce.",
+      "A thick yellow sauce covers the chicken. You eat it with rice.",
+      "Macao cafés sell this meal with rice, chicken and a spicy sauce.",
+      "It is served on a plate with white rice and chicken in a rich sauce.",
+      "The sauce may taste of coconut. It is served with chicken and rice.",
+      "You eat it with a spoon. It has white rice and chicken in yellow sauce.",
+      "This hot lunch has rice and soft chicken. The sauce can be a little spicy."
+    ],
+    hard: [
+      "白飯配雞肉，澆以金黃濃汁。",
+      "此乃一碟正餐，有雞、有飯、有汁。",
+      "以香料煮雞，佐以白飯。",
+      "其汁色黃而濃，與雞肉白飯同食。",
+      "午間常食之，飯上有雞及香汁。",
+      "雞肉煮熟，以濃汁伴飯而食。",
+      "以咖喱等香料作汁，配雞與飯。",
+      "其汁或有椰香，淋於雞肉與飯上。",
+      "茶店常售之，熱飯配香料雞肉。",
+      "一碟白飯與嫩雞，濃汁味微辛。"
+    ]
+  }
+];
+
+// 澳門文化視覺藝術元件：純手工精繪向量插畫與葡韻青花紋飾
+
+const LOTUS_SVG = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <path d="M24 7C17.5 14.5 16.5 23.5 24 31C31.5 23.5 30.5 14.5 24 7Z" fill="currentColor"/>
+  <path d="M22.2 31.5C12.5 31.8 6.5 24.8 7.4 16.4C14.8 17.5 19.6 22.8 22.2 31.5Z" fill="currentColor" opacity=".88"/>
+  <path d="M25.8 31.5C35.5 31.8 41.5 24.8 40.6 16.4C33.2 17.5 28.4 22.8 25.8 31.5Z" fill="currentColor" opacity=".88"/>
+  <path d="M9 36.5Q24 33 39 36.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.5 40.5Q24 38 34.5 40.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+</svg>`;
+
+// 精緻對稱式大三巴牌坊建築線稿（鎏金細線浮雕，無雜亂星芒）
+const HERO_ART_SVG = `<svg class="hero-arch" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0d9a3" stop-opacity=".42"/>
+      <stop offset="72%" stop-color="#c9a25b" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#c9a25b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9a25b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f3dfae" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#c9a25b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="haloGrad" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#e8c882" stop-opacity=".15"/>
+      <stop offset="55%" stop-color="#135d58" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#072625" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="600" cy="200" rx="520" ry="220" fill="url(#haloGrad)"/>
+
+  <!-- 細緻同心弧線（靈感來自濠江大橋與蓮花光輪） -->
+  <g fill="none" stroke="url(#goldGlow)" stroke-width="1">
+    <path d="M120 420 A480 480 0 0 1 1080 420" opacity=".4"/>
+    <path d="M190 420 A410 410 0 0 1 1010 420" stroke-dasharray="3 8" opacity=".45"/>
+    <path d="M265 420 A335 335 0 0 1 935 420" opacity=".28"/>
+  </g>
+
+  <!-- 左側：大三巴牌坊精細建築剪影（巴洛克山牆、渦卷、五層立面與石階） -->
+  <g transform="translate(52, 94)" fill="none" stroke="url(#goldFade)" stroke-width="1.4" stroke-linejoin="round">
+    <!-- 十字頂飾與三角形巴洛克山牆 -->
+    <path d="M128 8V24M122 14H134"/>
+    <path d="M84 62L128 24L172 62Z"/>
+    <circle cx="128" cy="48" r="7"/>
+    <!-- 第四層（窄龕與小尖塔） -->
+    <path d="M74 62H182M82 62V102H174V62"/>
+    <path d="M116 102V78A12 12 0 0 1 140 78V102"/>
+    <path d="M74 102C60 100 56 88 64 78C70 71 76 74 82 80"/>
+    <path d="M182 102C196 100 200 88 192 78C186 71 180 74 174 80"/>
+    <!-- 第三層（三龕＋兩側渦卷與石獅小柱） -->
+    <path d="M44 102H212M54 102V162H202V102"/>
+    <path d="M114 162V124A14 14 0 0 1 142 124V162"/>
+    <path d="M72 152V126A9 9 0 0 1 90 126V152Z"/>
+    <path d="M166 152V126A9 9 0 0 1 184 126V152Z"/>
+    <path d="M44 162C26 158 24 138 38 128C45 123 50 126 54 132"/>
+    <path d="M212 162C230 158 232 138 218 128C211 123 206 126 202 132"/>
+    <!-- 第二層（五柱廊與窗龕） -->
+    <path d="M22 162H234M32 162V226H224V162"/>
+    <path d="M62 162V226M96 162V226M160 162V226M194 162V226"/>
+    <path d="M112 226V184A16 16 0 0 1 144 184V226"/>
+    <rect x="42" y="182" width="12" height="28" rx="6"/>
+    <rect x="74" y="182" width="12" height="28" rx="6"/>
+    <rect x="170" y="182" width="12" height="28" rx="6"/>
+    <rect x="202" y="182" width="12" height="28" rx="6"/>
+    <!-- 第一層基座與三拱門 -->
+    <path d="M14 226H242M24 226V296H232V226"/>
+    <path d="M108 296V250A20 20 0 0 1 148 250V296"/>
+    <path d="M48 296V260A14 14 0 0 1 76 260V296"/>
+    <path d="M180 296V260A14 14 0 0 1 208 260V296"/>
+    <!-- 大石階 -->
+    <path d="M4 304H252M-6 314H262M-16 325H272"/>
+  </g>
+
+  <!-- 右側：澳門海灣天際線（澳門旅遊塔與嘉樂庇／西灣大橋優雅弧線） -->
+  <g transform="translate(892, 76)" fill="none" stroke="url(#goldFade)" stroke-width="1.4" stroke-linejoin="round">
+    <!-- 旅遊塔細長塔身、觀景台與避雷針 -->
+    <path d="M158 10V78"/>
+    <path d="M152 78L158 58L164 78"/>
+    <path d="M142 114H174L168 96H148Z"/>
+    <path d="M134 126H182M138 134H178"/>
+    <path d="M144 114L138 126L144 142H172L178 126L172 114"/>
+    <path d="M148 142L134 316M168 142L182 316"/>
+    <path d="M158 142V316" opacity=".6"/>
+    <path d="M143 200H173M139 258H177" opacity=".55"/>
+    <!-- 西灣大橋雙塔與斜拉弧線 -->
+    <path d="M0 316H272"/>
+    <path d="M18 316Q76 250 134 316"/>
+    <path d="M46 290V316M76 283V316M106 290V316" opacity=".6"/>
+    <path d="M182 316Q226 272 268 316"/>
+    <!-- 鏡海水波 -->
+    <path d="M-20 330Q30 322 80 330T180 330T280 330" opacity=".6"/>
+    <path d="M10 344Q60 338 110 344T210 344T290 344" opacity=".35"/>
+  </g>
+</svg>`;
+
+// 葡式青花瓷磚（Azulejos）正統四瓣花紋分隔帶（每次掛載產生唯一 pattern id，避免隱藏分頁導致 SVG 引用失效）
+function makeAzulejoBandSVG(uid) {
+  return `<svg class="azulejo-svg" viewBox="0 0 1200 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="${uid}" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#faf6ee"/>
+      <path d="M0 0H28V28H0Z" fill="none" stroke="#1a4b7c" stroke-opacity=".22" stroke-width=".7"/>
+      <path d="M14 2C16.5 7.5 20.5 11.5 26 14C20.5 16.5 16.5 20.5 14 26C11.5 20.5 7.5 16.5 2 14C7.5 11.5 11.5 7.5 14 2Z" fill="#1a4b7c" fill-opacity=".82"/>
+      <path d="M14 7.5C15.5 10.5 17.5 12.5 20.5 14C17.5 15.5 15.5 17.5 14 20.5C12.5 17.5 10.5 15.5 7.5 14C10.5 12.5 12.5 10.5 14 7.5Z" fill="#faf6ee"/>
+      <circle cx="14" cy="14" r="2.1" fill="#c9a25b"/>
+      <circle cx="0" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="0" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="0" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+      <circle cx="28" cy="28" r="2.2" fill="#1a4b7c" fill-opacity=".65"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="28" fill="url(#${uid})"/>
+</svg>`;
+}
+
+// 七道澳門地道美食專屬精繪插畫徽章（Editorial Craft SVG，無 Emoji、無粗糙幾何）
+const FOOD_ART = {
+  'egg-tart': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="76" rx="31" ry="8.5" fill="#2c1d10" opacity=".13"/>
+    <!-- 酥皮外盞（多層摺疊波浪質感） -->
+    <path d="M18 46L25 70C27 76 37 79 48 79C59 79 69 76 71 70L78 46Z" fill="#c78338"/>
+    <path d="M21 50L27 69C29 74 38 77 48 77C58 77 67 74 69 69L75 50" stroke="#995b1e" stroke-width="1.4" opacity=".6"/>
+    <path d="M24 58Q48 66 72 58M26 65Q48 72 70 65" stroke="#eab66a" stroke-width="1.2" opacity=".55"/>
+    <!-- 酥皮口沿 -->
+    <ellipse cx="48" cy="46" rx="30" ry="13.5" fill="#dca04e" stroke="#9c5e20" stroke-width="1.5"/>
+    <ellipse cx="48" cy="46" rx="26.5" ry="11.2" fill="#f0c16b"/>
+    <!-- 金黃蛋奶餡 -->
+    <ellipse cx="48" cy="46.5" rx="23.5" ry="9.5" fill="#f6c744"/>
+    <ellipse cx="46" cy="45" rx="18" ry="6.5" fill="#ffe175" opacity=".75"/>
+    <!-- 招牌焦糖虎斑 -->
+    <path d="M34 45C36 42 42 41 44 44C45 46.5 39 48.5 35 47.5Z" fill="#6b2e0e" opacity=".82"/>
+    <path d="M51 42C55 40.5 62 42.5 61 46C60 48.5 53 48 50 45.5Z" fill="#5e2409" opacity=".86"/>
+    <ellipse cx="47" cy="50.5" rx="5.5" ry="2.2" fill="#7c3610" opacity=".75"/>
+    <circle cx="62" cy="49" r="2.2" fill="#682b0c" opacity=".7"/>
+    <!-- 暖氣微煙 -->
+    <path d="M38 29C36 24 40 21 38 16M49 27C47 21 51 18 49 13M60 29C58 24 62 21 60 17" stroke="#c9a25b" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+  </svg>`,
+
+  'pork-chop-bun': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="76" rx="34" ry="8" fill="#2c1d10" opacity=".13"/>
+    <!-- 底部酥脆豬仔包 -->
+    <path d="M18 58C18 69 31 75 48 75C65 75 78 69 78 58H18Z" fill="#c9843b" stroke="#8a4f1b" stroke-width="1.4"/>
+    <path d="M22 61C25 68 35 71 48 71C61 71 71 68 74 61" stroke="#f0c57c" stroke-width="1.4" opacity=".65"/>
+    <!-- 探出包身的厚切香煎帶骨豬扒 -->
+    <path d="M10 52C10 46 21 43 34 44L72 45C83 45.5 88 50 86 55.5C84 61 74 63 62 62.5L26 61.5C15 61 10 57.5 10 52Z" fill="#8b3b1a" stroke="#5b220c" stroke-width="1.5"/>
+    <path d="M15 51.5C24 47.5 46 47 72 48.5C80 49 83 52 81 55C78 58 64 59 35 58.5C22 58 14 55 15 51.5Z" fill="#a84c23"/>
+    <!-- 焦香煎紋與骨邊 -->
+    <path d="M25 50L29 56M39 49L43 56M53 49L57 56M67 50L71 56" stroke="#59200b" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+    <circle cx="80" cy="53" r="3.4" fill="#f6ead6" stroke="#8a5a3a" stroke-width="1.2"/>
+    <!-- 頂部金黃炭烤豬仔包蓋 -->
+    <path d="M17 48C17 30 31 20 48 20C65 20 79 30 79 48C72 44.5 60 43.5 48 43.5C36 43.5 24 44.5 17 48Z" fill="#dca04e" stroke="#8e521c" stroke-width="1.5"/>
+    <path d="M25 40C30 28 39 24 48 24C57 24 66 28 71 40" stroke="#f7d591" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <!-- 經典斜割刀紋 -->
+    <path d="M34 27C39 30 43 34 46 38M49 25C54 29 58 33 61 37" stroke="#9d5d22" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`,
+
+  'beef-jerky': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="79" rx="30" ry="7" fill="#2c1d10" opacity=".13"/>
+    <!-- 懷舊手信油紙袋底部 -->
+    <path d="M22 46L26 76H70L74 46Z" fill="#efe2c8" stroke="#b89864" stroke-width="1.4"/>
+    <path d="M25 55H71" stroke="#b89864" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- 後層厚切炭烤肉乾 -->
+    <rect x="26" y="18" width="38" height="40" rx="5" transform="rotate(-8 45 38)" fill="#6e2116" stroke="#47120a" stroke-width="1.4"/>
+    <!-- 前層蜜汁光澤肉乾片 -->
+    <rect x="31" y="22" width="40" height="42" rx="5" transform="rotate(6 51 43)" fill="#8e2c1d" stroke="#52160c" stroke-width="1.5"/>
+    <!-- 炭網炙痕 -->
+    <g stroke="#4b130a" stroke-width="1.5" stroke-linecap="round" opacity=".5">
+      <path d="M35 32L66 36M34 41L65 45M33 50L64 54"/>
+    </g>
+    <!-- 蜜汁高光與白芝麻 -->
+    <path d="M38 28L55 30" stroke="#e4875e" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+    <g fill="#f6dfb2">
+      <ellipse cx="44" cy="36" rx="1.6" ry=".9" transform="rotate(-20 44 36)"/>
+      <ellipse cx="56" cy="38" rx="1.6" ry=".9" transform="rotate(15 56 38)"/>
+      <ellipse cx="48" cy="46" rx="1.6" ry=".9" transform="rotate(30 48 46)"/>
+      <ellipse cx="59" cy="48" rx="1.5" ry=".8" transform="rotate(-10 59 48)"/>
+      <ellipse cx="41" cy="49" rx="1.5" ry=".8" transform="rotate(10 41 49)"/>
+    </g>
+    <!-- 油紙袋前緣紅印 -->
+    <path d="M23 54L26 76H70L73 54L48 61Z" fill="#f5ead3" stroke="#b89864" stroke-width="1.4"/>
+    <rect x="41" y="63" width="14" height="9" rx="1.5" fill="#9e2a2b" opacity=".82"/>
+  </svg>`,
+
+  'almond-cake': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="76" rx="31" ry="8" fill="#2c1d10" opacity=".13"/>
+    <!-- 後方斜倚的第二枚杏仁餅 -->
+    <ellipse cx="63" cy="54" rx="20" ry="13" fill="#cfa968" stroke="#997338" stroke-width="1.4"/>
+    <ellipse cx="63" cy="50" rx="20" ry="13" fill="#e5c686" stroke="#997338" stroke-width="1.4"/>
+    <!-- 前方主杏仁餅（立體厚實圓餅身） -->
+    <path d="M18 48V60C18 68.5 31 74 47 74C63 74 76 68.5 76 60V48Z" fill="#d1ab67" stroke="#966e31" stroke-width="1.5"/>
+    <ellipse cx="47" cy="48" rx="29" ry="16" fill="#ebd093" stroke="#966e31" stroke-width="1.5"/>
+    <!-- 傳統木模壓花雙圈與雕紋 -->
+    <ellipse cx="47" cy="48" rx="22.5" ry="12" fill="none" stroke="#b48a46" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+    <ellipse cx="47" cy="48" rx="14.5" ry="7.6" fill="#e2c27e" stroke="#aa7f3d" stroke-width="1.2"/>
+    <path d="M47 42.5V53.5M40 48H54M42.5 44.5L51.5 51.5M51.5 44.5L42.5 51.5" stroke="#9e7434" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- 餅身嵌露的果仁碎粒與酥鬆餅屑 -->
+    <ellipse cx="32" cy="52" rx="2.6" ry="1.5" fill="#fff4d8" stroke="#a67c3c" stroke-width=".8"/>
+    <ellipse cx="60" cy="44" rx="2.3" ry="1.4" fill="#fff4d8" stroke="#a67c3c" stroke-width=".8"/>
+    <circle cx="24" cy="74" r="1.8" fill="#d9b775"/>
+    <circle cx="29" cy="77" r="1.2" fill="#c79e55"/>
+    <circle cx="71" cy="75" r="1.5" fill="#d9b775"/>
+  </svg>`,
+
+  'egg-waffle': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="80" rx="26" ry="6.5" fill="#2c1d10" opacity=".13"/>
+    <!-- 雞蛋仔脆邊底片 -->
+    <path d="M22 44C20 26 32 16 48 16C64 16 76 26 74 44L68 62H28Z" fill="#c9802b" stroke="#8a4e13" stroke-width="1.5"/>
+    <!-- 標誌性連珠金黃蛋球陣列 -->
+    <g stroke="#965616" stroke-width="1.1">
+      <circle cx="38" cy="24" r="6.2" fill="#f3bd52"/>
+      <circle cx="51" cy="24" r="6.2" fill="#f3bd52"/>
+      <circle cx="62" cy="27" r="5.6" fill="#e8ad41"/>
+      <circle cx="31" cy="34" r="6.3" fill="#f5c258"/>
+      <circle cx="44" cy="34" r="6.5" fill="#f8cb66"/>
+      <circle cx="57" cy="34" r="6.3" fill="#f1ba4f"/>
+      <circle cx="67" cy="37" r="5.4" fill="#e2a33a"/>
+      <circle cx="34" cy="45" r="6.4" fill="#f3bc52"/>
+      <circle cx="47" cy="45" r="6.5" fill="#f7c861"/>
+      <circle cx="60" cy="45" r="6.2" fill="#ebb247"/>
+      <circle cx="40" cy="55" r="6" fill="#e9ae42"/>
+      <circle cx="53" cy="55" r="6" fill="#e5a83c"/>
+    </g>
+    <!-- 每顆蛋球的酥香高光 -->
+    <g fill="#fff1be" opacity=".75">
+      <circle cx="36.5" cy="22" r="1.8"/><circle cx="49.5" cy="22" r="1.8"/>
+      <circle cx="29.5" cy="32" r="1.8"/><circle cx="42.5" cy="32" r="1.9"/><circle cx="55.5" cy="32" r="1.8"/>
+      <circle cx="32.5" cy="43" r="1.8"/><circle cx="45.5" cy="43" r="1.9"/><circle cx="58.5" cy="43" r="1.8"/>
+    </g>
+    <!-- 經典牛皮紙套 -->
+    <path d="M26 53L33 78H63L70 53L48 60Z" fill="#e8cfa2" stroke="#9e7642" stroke-width="1.5"/>
+    <path d="M31 62L48 67L65 62" stroke="#b88d55" stroke-width="1.2" opacity=".7"/>
+  </svg>`,
+
+  'bacalhau': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="76" rx="35" ry="9" fill="#2c1d10" opacity=".13"/>
+    <!-- 葡式青花瓷白碟 -->
+    <ellipse cx="48" cy="62" rx="36" ry="16" fill="#faf6ee" stroke="#1a4b7c" stroke-width="2"/>
+    <ellipse cx="48" cy="62" rx="29" ry="12" fill="none" stroke="#1a4b7c" stroke-width="1.1" stroke-dasharray="4 3" opacity=".65"/>
+    <!-- 歐芹綠葉點綴 -->
+    <path d="M23 55C18 49 23 43 29 48C31 43 38 46 34 53Z" fill="#2b7a57"/>
+    <path d="M68 53C74 47 79 53 73 58C77 61 72 66 66 61Z" fill="#2b7a57"/>
+    <!-- 三顆金黃欖形炸馬介休球 -->
+    <ellipse cx="38" cy="54" rx="14" ry="8.8" transform="rotate(-14 38 54)" fill="#cf812c" stroke="#854911" stroke-width="1.4"/>
+    <ellipse cx="59" cy="54" rx="14" ry="8.8" transform="rotate(14 59 54)" fill="#d68932" stroke="#854911" stroke-width="1.4"/>
+    <ellipse cx="48" cy="44" rx="14.5" ry="9" fill="#e29a3c" stroke="#854911" stroke-width="1.5"/>
+    <!-- 酥脆表皮與香草碎 -->
+    <path d="M40 41Q48 37 56 41" stroke="#fbd485" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+    <g fill="#2b6e4e">
+      <circle cx="44" cy="44" r="1.2"/><circle cx="52" cy="46" r="1.2"/>
+      <circle cx="36" cy="54" r="1.1"/><circle cx="60" cy="55" r="1.1"/>
+    </g>
+    <!-- 青檸角 -->
+    <path d="M52 67C56 61 66 61 70 67Z" fill="#78b847" stroke="#3f7322" stroke-width="1.3"/>
+    <path d="M55 66C58 63 64 63 67 66" fill="#d9f09f"/>
+  </svg>`,
+
+  'moroccan-chicken-rice': `<svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+    <ellipse cx="48" cy="77" rx="36" ry="9" fill="#2c1d10" opacity=".13"/>
+    <!-- 懷舊茶餐廳橢圓深瓷碟 -->
+    <ellipse cx="48" cy="60" rx="37" ry="18" fill="#f7f2e7" stroke="#215268" stroke-width="2"/>
+    <ellipse cx="48" cy="60" rx="31" ry="13.5" fill="#fffdf8" stroke="#c9a25b" stroke-width="1" opacity=".75"/>
+    <!-- 濃郁金黃香料椰香醬汁 -->
+    <path d="M22 61C22 52 38 48 56 49C71 50 77 56 75 63C72 70 55 72 39 71C27 70 22 66 22 61Z" fill="#d98924"/>
+    <path d="M29 61C34 55 56 54 69 58C71 63 59 68 42 67C31 66 27 64 29 61Z" fill="#e8a136"/>
+    <!-- 左側飽滿雪白米飯 -->
+    <path d="M23 58C23 44 33 36 45 36C55 36 62 43 62 54C52 57 34 60 23 58Z" fill="#fcfaf4" stroke="#d9cfbc" stroke-width="1.3"/>
+    <g fill="#dfd5c1" opacity=".8">
+      <ellipse cx="34" cy="46" rx="2.2" ry="1" transform="rotate(-15 34 46)"/>
+      <ellipse cx="42" cy="42" rx="2.2" ry="1" transform="rotate(10 42 42)"/>
+      <ellipse cx="48" cy="48" rx="2.2" ry="1" transform="rotate(-8 48 48)"/>
+      <ellipse cx="37" cy="52" rx="2.2" ry="1" transform="rotate(12 37 52)"/>
+    </g>
+    <!-- 香煎嫩雞件浸於濃汁中 -->
+    <ellipse cx="59" cy="56" rx="13" ry="8" transform="rotate(-10 59 56)" fill="#a8481c" stroke="#6d2a0d" stroke-width="1.4"/>
+    <ellipse cx="50" cy="62" rx="11" ry="6.5" transform="rotate(8 50 62)" fill="#b95422" stroke="#6d2a0d" stroke-width="1.4"/>
+    <path d="M53 53Q60 50 66 53" stroke="#f0ab6a" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <!-- 紅椒與香草葉 -->
+    <path d="M44 35C48 31 54 32 51 37Z" fill="#31805a"/>
+    <path d="M62 59C66 58 69 61 66 63" stroke="#b92d2d" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 熱氣 -->
+    <path d="M36 28C34 23 38 20 36 16M50 26C48 21 52 18 50 14" stroke="#c9a25b" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+  </svg>`
+};
+
+// 零外部依賴本地 Web Audio 音樂廳級國風雅樂與玉磬音效引擎
+// 技術：Karplus-Strong 物理建模古箏／琵琶撥弦 + 古箏五聲刮奏 + 氣聲竹笛 + 立體聲廳堂殘響
+// 同時完整保留本機授權音檔載入（如《七子之歌》MP3/WAV/M4A）與 iPad 觸控同步解鎖
+
+function createAudioEngine(hooks) {
+  const state = {
+    ctx: null,
+    master: null,
+    fx: null,
+    music: null,
+    muted: false,
+    musicOn: true,
+    musicVol: 0.42,
+    fxVol: 0.72,
+    source: null,
+    customBuf: null,
+    originalBuf: null,
+    loadId: 0,
+    urgent: false
+  };
+
+  function calcMusicGain() {
+    if (!state.musicOn) return 0;
+    return state.musicVol * (state.urgent ? 0.3 : 1);
+  }
+
+  function ramp(param, value, tc = 0.06) {
+    if (!state.ctx || !param) return;
+    const now = state.ctx.currentTime;
+    param.cancelScheduledValues(now);
+    param.setTargetAtTime(value, now, tc);
+  }
+
+  function init() {
+    try {
+      if (!state.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        const c = (state.ctx = new AC());
+        state.master = c.createGain();
+        state.fx = c.createGain();
+        state.music = c.createGain();
+        state.fx.connect(state.master);
+        state.music.connect(state.master);
+        state.master.connect(c.destination);
+        state.master.gain.value = state.muted ? 0 : 0.88;
+        state.fx.gain.value = state.fxVol;
+        state.music.gain.value = calcMusicGain();
+      }
+      if (state.ctx.state !== 'running') {
+        state.ctx.resume().catch(() => {});
+      }
+      return state.ctx;
+    } catch {
+      return null;
+    }
+  }
+
+  // 溫潤玉磬／古箏泛音短音
+  function chime(freq, delay = 0, dur = 0.28, amp = 0.16, overtone = 2.0) {
+    const c = state.ctx;
+    if (!c || state.muted) return;
+    const t = c.currentTime + delay;
+
+    const o1 = c.createOscillator();
+    const o2 = c.createOscillator();
+    const g1 = c.createGain();
+    const g2 = c.createGain();
+
+    o1.type = 'sine';
+    o2.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * overtone, t);
+
+    g1.gain.setValueAtTime(0.0001, t);
+    g1.gain.exponentialRampToValueAtTime(amp, t + 0.008);
+    g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(amp * 0.28, t + 0.005);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+
+    o1.connect(g1);
+    o2.connect(g2);
+    g1.connect(state.fx);
+    g2.connect(state.fx);
+
+    o1.start(t);
+    o2.start(t);
+    o1.stop(t + dur + 0.03);
+    o2.stop(t + dur * 0.5 + 0.03);
+    o1.onended = () => {
+      o1.disconnect();
+      g1.disconnect();
+      o2.disconnect();
+      g2.disconnect();
+    };
+  }
+
+  // 典雅檀板／木魚倒數輕叩（取代刺耳電子嗶聲）
+  function woodblock(freq, delay = 0, amp = 0.22) {
+    const c = state.ctx;
+    if (!c || state.muted) return;
+    const t = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq * 1.15, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.022);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(amp, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.095);
+    osc.connect(g);
+    g.connect(state.fx);
+    osc.start(t);
+    osc.stop(t + 0.11);
+    osc.onended = () => {
+      osc.disconnect();
+      g.disconnect();
+    };
+  }
+
+  function cue(kind, n = 0) {
+    if (!state.ctx || state.muted) return;
+    switch (kind) {
+      case 'tap':
+        chime(880, 0, 0.11, 0.09, 2.0);
+        break;
+      case 'ready':
+        // 典雅玉磬報數
+        chime(n === 1 ? 880 : 587.33, 0, 0.34, 0.2, 2.0);
+        chime(n === 1 ? 1318.5 : 880, 0.015, 0.22, 0.07, 3.0);
+        break;
+      case 'go':
+        // 古箏五聲上行刮奏開席（D5 E5 F#5 A5 B5 D6）
+        [587.33, 659.25, 739.99, 880, 987.77, 1174.66].forEach((f, i) => {
+          chime(f, i * 0.042, 0.55 - i * 0.03, 0.13 + i * 0.01, 2.0);
+        });
+        break;
+      case 'tick':
+        // 最後十秒檀板輕叩；最後三秒加玉磬高音提神
+        woodblock(n <= 3 ? 980 : 720, 0, n <= 3 ? 0.24 : 0.16);
+        if (n <= 3) chime(1174.66, 0.01, 0.18, 0.11, 2.0);
+        break;
+      case 'stepReveal':
+        chime(739.99, 0, 0.28, 0.15, 2.0);
+        chime(1174.66, 0.055, 0.36, 0.14, 2.0);
+        break;
+      case 'reveal':
+        // 盛典揭曉：溫潤古箏琶音和弦
+        [440, 587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i) => {
+          chime(f, i * 0.058, 0.72, 0.13, 2.0);
+        });
+        break;
+      case 'timeout':
+        // 莊重溫厚銅鐘落幕（不刺耳）
+        chime(440, 0, 0.65, 0.18, 1.5);
+        chime(293.66, 0.14, 0.85, 0.22, 2.0);
+        break;
+    }
+  }
+
+  // ─── 16 小節音樂廳級國風純樂《濠江清韻》（完全離線即時合成）───
+  // 採確定性偽隨機雜訊激發 Karplus-Strong 弦線模型，音色溫暖真實如實錄古箏＋竹笛＋廳堂殘響
+  function buildOriginalBuffer(c) {
+    const rate = c.sampleRate;
+    const beat = 0.52; // 舒雅從容的 ~115 BPM，聽起來高級不急躁
+    const bars = 16;
+    const totalSec = beat * 4 * bars;
+    const N = Math.ceil(totalSec * rate);
+    const L = new Float32Array(N);
+    const R = new Float32Array(N);
+    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+    // 確定性 PRNG 確保每次生成音色一致
+    let seed = 19991220;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return (seed / 0xffffffff) * 2 - 1;
+    };
+
+    // Karplus-Strong 物理建模古箏撥弦（含撥片木質濾波與弦阻尼）
+    function addGuzheng(posBeats, midi, durBeats, amp, pan = 0, brightness = 0.46) {
+      const f = hz(midi);
+      const period = Math.max(4, Math.round(rate / f));
+      const start = Math.floor(posBeats * beat * rate);
+      const dur = Math.min(durBeats * beat + 1.15, 2.4);
+      const count = Math.floor(dur * rate);
+
+      // 預平滑撥片激發波形（比純白噪音更溫潤似指甲撥絲弦）
+      const ring = new Float32Array(period);
+      let prev = 0;
+      for (let i = 0; i < period; i++) {
+        const raw = rand() * 0.72 + Math.sin((2 * Math.PI * i) / period) * 0.45;
+        prev = prev * 0.58 + raw * 0.42;
+        ring[i] = prev;
+      }
+
+      const lGain = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+      const rGain = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+      const decay = 0.9968 - Math.max(0, (midi - 68) * 0.00018);
+
+      let ptr = 0;
+      let lp = 0;
+      for (let j = 0; j < count; j++) {
+        const nextPtr = (ptr + 1) % period;
+        const curr = ring[ptr];
+        const avg = (curr + ring[nextPtr]) * 0.5;
+        lp = lp * (1 - brightness) + avg * brightness;
+        ring[ptr] = lp * decay;
+        ptr = nextPtr;
+
+        const t = j / rate;
+        const env = Math.min(1, t / 0.005) * Math.min(1, (dur - t) / 0.14);
+        const sample = curr * env;
+        const idx = (start + j) % N;
+        L[idx] += lGain * sample;
+        R[idx] += rGain * sample;
+      }
+    }
+
+    // 古箏五聲華麗刮奏（Glissando）
+    function addGlissando(posBeats, notes, spanBeats, amp, panStart = -0.4, panEnd = 0.4) {
+      const step = spanBeats / Math.max(1, notes.length - 1);
+      notes.forEach((m, i) => {
+        const p = panStart + (panEnd - panStart) * (i / Math.max(1, notes.length - 1));
+        addGuzheng(posBeats + i * step, m, 1.4, amp * (0.72 + 0.28 * (i / notes.length)), p, 0.55);
+      });
+    }
+
+    // 氣韻溫潤竹簫／竹笛長音（柔美氣聲＋自然顫音）
+    function addFlute(posBeats, midi, durBeats, amp, pan = 0.12) {
+      const f = hz(midi);
+      const start = Math.floor(posBeats * beat * rate);
+      const dur = durBeats * beat;
+      const count = Math.floor(dur * rate);
+      const lGain = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+      const rGain = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+      let phase = 0;
+      let breathLP = 0;
+      for (let j = 0; j < count; j++) {
+        const t = j / rate;
+        const attack = Math.min(1, t / 0.14);
+        const release = Math.min(1, (dur - t) / 0.22);
+        const swell = 0.78 + 0.22 * Math.sin((Math.PI * j) / count);
+        const env = attack * release * swell;
+        const vibDepth = Math.min(1, t / 0.35) * 0.0055;
+        const instFreq = f * (1 + vibDepth * Math.sin(2 * Math.PI * 5.1 * t));
+        phase += (2 * Math.PI * instFreq) / rate;
+        breathLP = breathLP * 0.88 + rand() * 0.12;
+        const tone = Math.sin(phase) + 0.18 * Math.sin(phase * 2) + 0.04 * Math.sin(phase * 3) + breathLP * 0.07;
+        const idx = (start + j) % N;
+        L[idx] += lGain * env * tone;
+        R[idx] += rGain * env * tone;
+      }
+    }
+
+    // 柔和暖厚大堂鼓與碰鈴點綴
+    function addSoftDrum(posBeats, amp) {
+      const start = Math.floor(posBeats * beat * rate);
+      const len = Math.floor(rate * 0.22);
+      for (let j = 0; j < len; j++) {
+        const t = j / rate;
+        const v = amp * Math.min(1, t / 0.004) * Math.exp(-18 * t) * Math.sin(2 * Math.PI * (76 * t + 1.2 * (1 - Math.exp(-20 * t))));
+        const idx = (start + j) % N;
+        L[idx] += v;
+        R[idx] += v;
+      }
+    }
+
+    // ─── A 段（第 1–8 小節）：鏡海晨光（抒情雅致 D 五聲宮調）───
+    const melodyA = [
+      [0, 74, 1.5], [1.5, 76, 0.5], [2, 78, 1], [3, 81, 1],
+      [4, 78, 1.5], [5.5, 76, 0.5], [6, 74, 2],
+      [8, 76, 1], [9, 78, 1], [10, 81, 1.5], [11.5, 83, 0.5],
+      [12, 81, 1], [13, 78, 1], [14, 76, 2],
+      [16, 81, 1.5], [17.5, 83, 0.5], [18, 86, 1.5], [19.5, 83, 0.5],
+      [20, 81, 1], [21, 78, 1], [22, 81, 2],
+      [24, 78, 1], [25, 76, 1], [26, 74, 1], [27, 71, 1],
+      [28, 74, 1.5], [29.5, 76, 0.5], [30, 74, 2]
+    ];
+
+    // ─── B 段（第 9–16 小節）：蓮城同慶（昂揚明朗、音域展開）───
+    const melodyB = [
+      [32, 86, 1.5], [33.5, 83, 0.5], [34, 81, 1], [35, 78, 1],
+      [36, 81, 1], [37, 83, 1], [38, 86, 2],
+      [40, 88, 1.5], [41.5, 86, 0.5], [42, 83, 1], [43, 81, 1],
+      [44, 78, 1.5], [45.5, 81, 0.5], [46, 83, 2],
+      [48, 86, 1], [49, 83, 1], [50, 81, 1], [51, 78, 1],
+      [52, 76, 1], [53, 78, 1], [54, 81, 1.5], [55.5, 78, 0.5],
+      [56, 76, 1], [57, 74, 1], [58, 71, 1], [59, 69, 1],
+      [60, 74, 3.5]
+    ];
+
+    melodyA.forEach(([pos, m, d], i) => addGuzheng(pos, m, d, 0.27, i % 2 === 0 ? -0.2 : 0.16, 0.48));
+    melodyB.forEach(([pos, m, d], i) => addGuzheng(pos, m, d, 0.29, i % 2 === 0 ? -0.15 : 0.22, 0.52));
+
+    // 古箏華麗刮奏過門（進 A 段、轉 B 段、收尾回環）
+    addGlissando(7.2, [62, 64, 66, 69, 71, 74], 0.7, 0.14, -0.45, 0.35);
+    addGlissando(31.1, [62, 66, 69, 71, 74, 78, 81, 86], 0.85, 0.16, -0.5, 0.45);
+    addGlissando(62.4, [74, 71, 69, 66, 64, 62], 1.1, 0.13, 0.4, -0.4);
+
+    // 竹笛悠揚副旋律（在長音與 B 段輕柔托起）
+    const fluteLine = [
+      [0, 69, 4], [4, 74, 4], [8, 76, 4], [12, 74, 4],
+      [16, 78, 4], [20, 81, 4], [24, 76, 4], [28, 74, 4],
+      [32, 81, 4], [36, 83, 4], [40, 81, 4], [44, 78, 4],
+      [48, 83, 4], [52, 81, 4], [56, 76, 4], [60, 74, 4]
+    ];
+    fluteLine.forEach(([pos, m, d]) => addFlute(pos, m, d, 0.078, 0.18));
+
+    // 16 小節和聲進行（古箏低音分解琶音＋輕柔堂鼓）
+    const chords = [
+      [50, 57, 62, 66], [47, 54, 59, 62], [45, 52, 57, 64], [50, 57, 62, 66],
+      [55, 62, 67, 71], [50, 57, 62, 66], [45, 52, 57, 61], [50, 57, 62, 66],
+      [55, 62, 67, 71], [50, 57, 62, 66], [47, 54, 59, 66], [45, 52, 57, 64],
+      [55, 62, 67, 71], [50, 57, 62, 66], [45, 52, 57, 64], [50, 57, 62, 66]
+    ];
+    chords.forEach((notes, bar) => {
+      const base = bar * 4;
+      [0, 1, 2, 3].forEach((beatOff, idx) => {
+        addGuzheng(base + beatOff, notes[idx], 1.5, 0.14, idx % 2 === 0 ? -0.38 : 0.38, 0.36);
+      });
+      // 第 2.5 拍補一粒輕琶音增添律動
+      addGuzheng(base + 2.5, notes[1] + 12, 0.9, 0.08, 0.28, 0.4);
+      addSoftDrum(base, bar >= 8 ? 0.095 : 0.065);
+      if (bar >= 8) addSoftDrum(base + 2, 0.055);
+    });
+
+    // ─── 立體聲音樂廳自然殘響（循環回繞無縫處理，確保頭尾相接毫無爆音）───
+    const outL = new Float32Array(N);
+    const outR = new Float32Array(N);
+    const tapsL = [
+      [Math.floor(0.031 * rate), 0.22],
+      [Math.floor(0.067 * rate), 0.16],
+      [Math.floor(0.119 * rate), 0.12],
+      [Math.floor(0.193 * rate), 0.08]
+    ];
+    const tapsR = [
+      [Math.floor(0.037 * rate), 0.22],
+      [Math.floor(0.073 * rate), 0.16],
+      [Math.floor(0.131 * rate), 0.12],
+      [Math.floor(0.211 * rate), 0.08]
+    ];
+
+    let peak = 0.0001;
+    for (let i = 0; i < N; i++) {
+      let vl = L[i];
+      let vr = R[i];
+      for (const [d, g] of tapsL) {
+        const idx = (i - d + N) % N;
+        vl += R[idx] * g;
+      }
+      for (const [d, g] of tapsR) {
+        const idx = (i - d + N) % N;
+        vr += L[idx] * g;
+      }
+      outL[i] = vl;
+      outR[i] = vr;
+      const a = Math.max(Math.abs(vl), Math.abs(vr));
+      if (a > peak) peak = a;
+    }
+
+    // 柔和正規化至 0.86，杜絕破音削波
+    const norm = 0.86 / peak;
+    const buf = c.createBuffer(2, N, rate);
+    const ch0 = buf.getChannelData(0);
+    const ch1 = buf.getChannelData(1);
+    for (let i = 0; i < N; i++) {
+      ch0[i] = outL[i] * norm;
+      ch1[i] = outR[i] * norm;
+    }
+    return buf;
+  }
+
+  function stopMusic() {
+    const src = state.source;
+    state.source = null;
+    if (src) {
+      try { src.stop(); } catch {}
+      try { src.disconnect(); } catch {}
+    }
+  }
+
+  function startMusic() {
+    const c = state.ctx;
+    stopMusic();
+    if (!c) return;
+    try {
+      const buf = state.customBuf || (state.originalBuf || (state.originalBuf = buildOriginalBuffer(c)));
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(state.music);
+      ramp(state.music.gain, calcMusicGain(), 0.05);
+      src.start();
+      state.source = src;
+    } catch {
+      hooks?.onStatus?.('無法播放背景音樂，遊戲仍可照常進行。');
+    }
+  }
+
+  async function loadCustomFile(file, isRunning) {
+    const id = ++state.loadId;
+    const c = init();
+    if (!c) {
+      hooks?.onStatus?.('此瀏覽器不支援網頁音訊。');
+      return;
+    }
+    if (file.size > 80 * 1024 * 1024) {
+      hooks?.onStatus?.('音檔超過 80 MB，請選擇較小的檔案。');
+      return;
+    }
+    hooks?.onStatus?.('正在讀取本機音檔…');
+    try {
+      const bytes = await file.arrayBuffer();
+      const decoded = await c.decodeAudioData(bytes);
+      if (id !== state.loadId) return;
+      state.customBuf = decoded;
+      hooks?.onTrackName?.(file.name);
+      hooks?.onStatus?.('音檔已就緒，挑戰開始時自動播放。');
+      if (isRunning) startMusic();
+    } catch {
+      if (id === state.loadId) {
+        hooks?.onStatus?.('無法讀取此音檔，請改用 MP3、WAV 或 M4A 格式。');
+      }
+    }
+  }
+
+  function resetTrack(isRunning) {
+    ++state.loadId;
+    state.customBuf = null;
+    hooks?.onTrackName?.('濠江清韻（原創古箏竹笛廳堂版）');
+    hooks?.onStatus?.('已恢復原創背景音樂。');
+    if (isRunning) startMusic();
+  }
+
+  return {
+    init,
+    prewarm() {
+      const c = state.ctx;
+      if (c && !state.customBuf && !state.originalBuf) {
+        try {
+          state.originalBuf = buildOriginalBuffer(c);
+        } catch {}
+      }
+    },
+    cue,
+    startMusic,
+    stopMusic,
+    loadCustomFile,
+    resetTrack,
+    setUrgent(isUrgent) {
+      if (state.urgent !== isUrgent) {
+        state.urgent = isUrgent;
+        ramp(state.music?.gain, calcMusicGain(), 0.08);
+      }
+    },
+    setMuted(muted) {
+      state.muted = muted;
+      ramp(state.master?.gain, muted ? 0 : 0.88, 0.03);
+    },
+    setMusicOn(on) {
+      state.musicOn = on;
+      ramp(state.music?.gain, calcMusicGain(), 0.05);
+    },
+    setMusicVol(v) {
+      state.musicVol = v;
+      ramp(state.music?.gain, calcMusicGain(), 0.04);
+    },
+    setFxVol(v) {
+      state.fxVol = v;
+      ramp(state.fx?.gain, v, 0.04);
+    },
+    setVisibilityMuted(hidden) {
+      if (!state.master) return;
+      ramp(state.master.gain, hidden ? 0 : (state.muted ? 0 : 0.88), 0.02);
+    },
+    getState() {
+      return { muted: state.muted, musicOn: state.musicOn };
+    }
+  };
+}
+
+
+const STORAGE_BAGS = 'qizi-booth-bags-v2';
+const STORAGE_PREFS = 'qizi-booth-prefs-v2';
+
+const TIERS = {
+  easy: {
+    id: 'easy',
+    numeral: '壹',
+    badge: '一階 · 輕鬆體驗',
+    name: '初品濠江',
+    tagline: '直述食感 · 輕鬆辨認',
+    detail: '從外型、口感與招牌特色入手，文字明快地道，適合親子與初次體驗者。',
+    next: 'medium'
+  },
+  medium: {
+    id: 'medium',
+    numeral: '貳',
+    badge: '二階 · 英文尋味',
+    name: '尋味街巷',
+    tagline: '簡易英文 · A1–A2',
+    detail: '以常見英文單字及簡短句子描述食材、外形與味道，適合基礎英文程度。',
+    next: 'hard'
+  },
+  hard: {
+    id: 'hard',
+    numeral: '參',
+    badge: '三階 · 濠江雅集',
+    name: '濠江雅集',
+    tagline: '淺易文言 · 以文尋味',
+    detail: '以淺易文言短句描述美食，保留古文特色，不用生僻字、典故或長篇詩句。',
+    next: null
+  }
+};
+
+const TIME_PRESETS = {
+  standard: { label: '標準遞增', sub: '60 / 90 / 120 秒', sec: { easy: 60, medium: 90, hard: 120 } },
+  relaxed: { label: '親子寬鬆', sub: '90 / 120 / 150 秒', sec: { easy: 90, medium: 120, hard: 150 } },
+  blitz: { label: '快節奏攤位', sub: '45 / 60 / 90 秒', sec: { easy: 45, medium: 60, hard: 90 } },
+  untimed: { label: '不限時雅賞', sub: '正向計時 · 無壓力', sec: { easy: 0, medium: 0, hard: 0 } }
+};
+
+const $ = (id) => document.getElementById(id);
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJSON(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {}
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.ceil(sec));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function formatElapsed(sec) {
+  const s = Math.max(0, Math.round(sec));
+  if (s < 60) return `${s} 秒`;
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return r ? `${m} 分 ${r} 秒` : `${m} 分鐘`;
+}
+
+// ─── 核心狀態（純現場 iPad 攤位版） ───
+const prefs = Object.assign({ timePreset: 'standard', revealMode: 'instant' }, loadJSON(STORAGE_PREFS, {}));
+let bags = loadJSON(STORAGE_BAGS, {});
+
+const state = {
+  screen: 'home',
+  tier: 'easy',
+  questions: [],
+  lastOrder: '',
+  running: false,
+  paused: false,
+  expired: false,
+  untimed: false,
+  totalSec: 90,
+  deadline: 0,
+  startedAt: 0,
+  pausedMs: 0,
+  remainingSec: 90,
+  elapsedSec: 0,
+  lastTickSecond: -1,
+  readyTimer: null,
+  gameTimer: null,
+  previewTimer: null,
+  barRaf: 0,
+  modalAction: null,
+  revealedMask: []
+};
+
+const audio = createAudioEngine({
+  onStatus: (msg) => { $('audioStatus').textContent = msg; },
+  onTrackName: (name) => { $('musicName').textContent = name; }
+});
+
+function drawNextClue(food, tier) {
+  const key = `${tier}|${food.id}`;
+  const total = food[tier].length;
+  let bag = bags[key];
+  if (!bag || !Array.isArray(bag.left) || bag.left.some((x) => !Number.isInteger(x) || x < 0 || x >= total)) {
+    bag = { left: [], last: -1 };
+    bags[key] = bag;
+  }
+  if (bag.left.length === 0) {
+    bag.left = shuffle(Array.from({ length: total }, (_, i) => i));
+    if (total > 1 && bag.left[0] === bag.last) {
+      [bag.left[0], bag.left[1]] = [bag.left[1], bag.left[0]];
+    }
+  }
+  const idx = bag.left.shift();
+  bag.last = idx;
+  saveJSON(STORAGE_BAGS, bags);
+  return food[tier][idx];
+}
+
+function getTierSec(tier) {
+  return TIME_PRESETS[prefs.timePreset]?.sec?.[tier] ?? TIME_PRESETS.standard.sec[tier];
+}
+
+function stopMusicPreview() {
+  if (state.previewTimer) {
+    clearTimeout(state.previewTimer);
+    state.previewTimer = null;
+    if (!state.running) audio.stopMusic();
+    $('previewMusicBtn').textContent = '試聽配樂';
+    $('previewMusicBtn').setAttribute('aria-pressed', 'false');
+  }
+}
+
+function stopAllTimers() {
+  stopMusicPreview();
+  if (state.readyTimer) {
+    clearInterval(state.readyTimer);
+    state.readyTimer = null;
+  }
+  if (state.gameTimer) {
+    clearInterval(state.gameTimer);
+    state.gameTimer = null;
+  }
+  if (state.barRaf) {
+    cancelAnimationFrame(state.barRaf);
+    state.barRaf = 0;
+  }
+}
+
+function closeSettings() {
+  stopMusicPreview();
+  $('settingsDrawer').hidden = true;
+  $('settingsBtn').setAttribute('aria-expanded', 'false');
+}
+
+function closeModal() {
+  $('modalOverlay').hidden = true;
+  state.modalAction = null;
+}
+
+function openModal(title, desc, action) {
+  $('modalTitle').textContent = title;
+  $('modalDesc').textContent = desc;
+  state.modalAction = action;
+  $('modalOverlay').hidden = false;
+  $('modalConfirm').focus();
+}
+
+function showScreen(name) {
+  state.screen = name;
+  closeSettings();
+  if (name !== 'game') {
+    audio.stopMusic();
+    audio.setUrgent(false);
+  }
+  document.querySelectorAll('.screen').forEach((el) => {
+    el.hidden = el.id !== name;
+  });
+  if (name === 'home') renderHomeCards();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ─── 首頁三階卡片 ───
+function renderHomeCards() {
+  $('tierGrid').replaceChildren(
+    ...Object.values(TIERS).map((t) => {
+      const sec = getTierSec(t.id);
+      const timeText = sec > 0 ? formatTime(sec) : '不限時';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tier-card ${t.id}`;
+      btn.dataset.tier = t.id;
+      btn.innerHTML = `
+        <span class="tier-watermark" aria-hidden="true">${t.numeral}</span>
+        <div class="tier-head">
+          <span class="tier-badge">${t.badge}</span>
+          <span class="tier-time">${timeText}</span>
+        </div>
+        <h3>${t.name}</h3>
+        <p class="tier-tagline">${t.tagline}</p>
+        <p class="tier-detail">${t.detail}</p>
+        <div class="tier-foot">
+          <span>開始挑戰 →</span>
+          <span class="tier-meta">每局隨機 7 味</span>
+        </div>
+      `;
+      btn.addEventListener('click', () => prepareRound(t.id));
+      return btn;
+    })
+  );
+}
+
+function renderSettingsPresets() {
+  $('timePresetGrid').replaceChildren(
+    ...Object.entries(TIME_PRESETS).map(([key, p]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-btn';
+      b.setAttribute('aria-pressed', String(prefs.timePreset === key));
+      b.innerHTML = `${p.label}<small>${p.sub}</small>`;
+      b.onclick = () => {
+        prefs.timePreset = key;
+        saveJSON(STORAGE_PREFS, prefs);
+        renderSettingsPresets();
+        renderHomeCards();
+      };
+      return b;
+    })
+  );
+  $('revealInstantBtn').setAttribute('aria-pressed', String(prefs.revealMode === 'instant'));
+  $('revealStepBtn').setAttribute('aria-pressed', String(prefs.revealMode === 'step'));
+}
+
+// ─── 3-2-1 準備倒數（同步預熱廳堂配樂，開局零卡頓） ───
+function cancelReady() {
+  stopAllTimers();
+  $('readyOverlay').hidden = true;
+  showScreen('home');
+}
+
+function prepareRound(tierId) {
+  if (state.readyTimer !== null || state.running) return;
+  closeSettings();
+  audio.init();
+  audio.cue('ready', 3);
+
+  // 在倒數「3」期間背景預熱古箏竹笛立體聲緩衝，確保開局瞬間零延遲
+  setTimeout(() => audio.prewarm(), 120);
+
+  const tier = TIERS[tierId];
+  $('readyModePill').textContent = `${tier.name} · ${tier.badge}`;
+  $('readyNumber').textContent = '3';
+  $('readyOverlay').hidden = false;
+
+  const deadline = performance.now() + 2700;
+  let prev = 3;
+  state.readyTimer = setInterval(() => {
+    const n = Math.ceil((deadline - performance.now()) / 900);
+    if (n <= 0) {
+      clearInterval(state.readyTimer);
+      state.readyTimer = null;
+      $('readyOverlay').hidden = true;
+      startRound(tierId);
+      return;
+    }
+    if (n !== prev) {
+      prev = n;
+      audio.cue('ready', n);
+      const numEl = $('readyNumber');
+      numEl.textContent = String(n);
+      numEl.classList.remove('ready-num');
+      void numEl.offsetWidth;
+      numEl.classList.add('ready-num');
+    }
+  }, 30);
+}
+
+// ─── 正式開局（純現場實體卡展板） ───
+function startRound(tierId) {
+  stopAllTimers();
+  closeModal();
+
+  state.tier = tierId;
+  state.paused = false;
+  state.expired = false;
+  state.lastTickSecond = -1;
+
+  let order;
+  do {
+    order = shuffle(FOODS);
+  } while (order.map((f) => f.id).join('|') === state.lastOrder);
+  state.lastOrder = order.map((f) => f.id).join('|');
+
+  state.questions = order.map((food) => ({ food, text: drawNextClue(food, tierId) }));
+
+  const sec = getTierSec(tierId);
+  state.untimed = sec <= 0;
+  state.totalSec = sec;
+  state.remainingSec = sec;
+  state.elapsedSec = 0;
+
+  const tier = TIERS[tierId];
+  $('game').dataset.difficulty = tierId;
+  $('gameTierBadge').textContent = tier.badge;
+  $('gameModeTitle').textContent = tier.name;
+  $('gameModeHint').textContent = `${tier.tagline} · 請將 1 至 7 號實體牌放到對應圖片卡`;
+
+  $('clockLabel').textContent = state.untimed ? '已用時間' : '剩餘時間';
+  $('clockCard').classList.remove('urgent');
+  $('timerBar').classList.remove('urgent');
+  $('timerBar').style.transform = 'scaleX(1)';
+  $('timerTrack').hidden = state.untimed;
+  $('pauseBtn').textContent = '暫停計時';
+
+  $('clueGrid').replaceChildren(
+    ...state.questions.map((q, i) => {
+      const card = document.createElement('article');
+      card.className = 'clue-card';
+      card.style.setProperty('--i', i);
+      card.innerHTML = `
+        <div class="clue-top">
+          <span class="clue-num">${i + 1}</span>
+          <span class="clue-badge">第 ${i + 1} 味線索</span>
+        </div>
+        <p class="clue-text"></p>
+      `;
+      card.querySelector('.clue-text').textContent = q.text;
+      return card;
+    })
+  );
+
+  state.running = true;
+  state.startedAt = Date.now();
+  state.deadline = state.startedAt + sec * 1000;
+
+  showScreen('game');
+  audio.cue('go');
+  audio.startMusic();
+
+  tickClock();
+  if (!state.untimed) paintProgressBar();
+  state.gameTimer = setInterval(tickClock, 50);
+}
+
+// ─── 計時與暫停 ───
+function paintProgressBar() {
+  if (!state.running || state.paused || state.untimed) return;
+  const ratio = Math.max(0, Math.min(1, (state.deadline - Date.now()) / (state.totalSec * 1000)));
+  $('timerBar').style.transform = `scaleX(${ratio})`;
+  state.barRaf = requestAnimationFrame(paintProgressBar);
+}
+
+function tickClock() {
+  if (!state.running || state.paused) return;
+
+  if (state.untimed) {
+    const sec = Math.floor((Date.now() - state.startedAt) / 1000);
+    if (sec !== state.lastTickSecond) {
+      state.lastTickSecond = sec;
+      $('clockDigits').textContent = formatTime(sec);
+    }
+    return;
+  }
+
+  state.remainingSec = Math.max(0, (state.deadline - Date.now()) / 1000);
+  const sec = Math.ceil(state.remainingSec);
+  if (sec !== state.lastTickSecond) {
+    state.lastTickSecond = sec;
+    $('clockDigits').textContent = formatTime(state.remainingSec);
+    if (sec <= 10 && sec > 0) {
+      audio.setUrgent(true);
+      audio.cue('tick', sec);
+    }
+  }
+  const urgent = state.remainingSec <= 10;
+  $('clockCard').classList.toggle('urgent', urgent);
+  $('timerBar').classList.toggle('urgent', urgent);
+
+  if (state.remainingSec <= 0) {
+    endRound(true);
+  }
+}
+
+function togglePause() {
+  if (!state.running) return;
+  if (!state.paused) {
+    state.paused = true;
+    state.pausedMs = state.untimed ? Date.now() - state.startedAt : Math.max(0, state.deadline - Date.now());
+    if (state.barRaf) {
+      cancelAnimationFrame(state.barRaf);
+      state.barRaf = 0;
+    }
+    audio.stopMusic();
+    $('pauseBtn').textContent = '繼續計時';
+    $('clockLabel').textContent = '已暫停';
+  } else {
+    state.paused = false;
+    if (state.untimed) {
+      state.startedAt = Date.now() - state.pausedMs;
+    } else {
+      state.deadline = Date.now() + state.pausedMs;
+      paintProgressBar();
+    }
+    $('pauseBtn').textContent = '暫停計時';
+    $('clockLabel').textContent = state.untimed ? '已用時間' : '剩餘時間';
+    audio.startMusic();
+    tickClock();
+  }
+}
+
+// ─── 七味答案揭曉 ───
+function endRound(byTimeout) {
+  if (!state.running) return;
+  state.running = false;
+  state.paused = false;
+  stopAllTimers();
+  closeModal();
+
+  if (state.untimed) {
+    state.expired = false;
+    state.elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+  } else {
+    const msLeft = state.deadline - Date.now();
+    state.expired = Boolean(byTimeout || msLeft <= 0);
+    state.elapsedSec = state.expired
+      ? state.totalSec
+      : Math.max(1, Math.min(state.totalSec, Math.round(state.totalSec - msLeft / 1000)));
+  }
+
+  const useStep = prefs.revealMode === 'step';
+  state.revealedMask = Array(7).fill(!useStep);
+
+  const tier = TIERS[state.tier];
+  $('reviewKicker').textContent = `${tier.name} · ${tier.badge}`;
+  $('reviewStatus').textContent = state.expired
+    ? '倒數時間到 · 本局七味正解已揭曉'
+    : `配對確認 · 本局用時 ${formatElapsed(state.elapsedSec)}`;
+
+  $('stepRevealActions').hidden = !useStep;
+  renderAnswerCards({ initialMount: true });
+
+  const nextBtn = $('nextTierBtn');
+  if (tier.next) {
+    const nextTier = TIERS[tier.next];
+    nextBtn.hidden = false;
+    nextBtn.textContent = `挑戰下一階 · ${nextTier.name} →`;
+    nextBtn.onclick = () => prepareRound(nextTier.id);
+  } else {
+    nextBtn.hidden = true;
+  }
+
+  showScreen('review');
+  audio.cue(state.expired ? 'timeout' : 'reveal');
+}
+
+function renderAnswerCards(opts = {}) {
+  const { initialMount = false, justRevealedIdx = -1 } = opts;
+  $('answerGrid').replaceChildren(
+    ...state.questions.map((q, i) => {
+      const revealed = state.revealedMask[i];
+      const card = document.createElement('article');
+      card.style.setProperty('--i', i);
+      const animClass = initialMount ? ' animate-in' : i === justRevealedIdx ? ' just-revealed' : '';
+
+      if (!revealed) {
+        card.className = `answer-card concealed${animClass}`;
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `點擊揭曉第 ${i + 1} 題答案`);
+        card.innerHTML = `
+          <span class="ans-num">${i + 1}</span>
+          <strong style="margin-top:10px;font-family:var(--font-serif);font-size:19px;letter-spacing:.08em">第 ${i + 1} 味待揭曉</strong>
+          <small style="margin-top:5px;opacity:.75;font-size:12px">輕觸此卡即可揭曉</small>
+        `;
+        const flip = () => {
+          state.revealedMask[i] = true;
+          audio.cue('stepReveal');
+          renderAnswerCards({ justRevealedIdx: i });
+        };
+        card.addEventListener('click', flip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flip();
+          }
+        });
+        return card;
+      }
+
+      card.className = `answer-card${animClass}`;
+      card.innerHTML = `
+        <div class="answer-top">
+          <span class="ans-num">${i + 1}</span>
+          <span class="ans-tag">${q.food.tag}</span>
+        </div>
+        <div class="answer-hero">
+          ${FOOD_ART[q.food.id]}
+          <div>
+            <div class="ans-name">${q.food.name}</div>
+            <div class="ans-en">${q.food.en}</div>
+          </div>
+        </div>
+        <p class="ans-clue"></p>
+      `;
+      card.querySelector('.ans-clue').textContent = q.text;
+      return card;
+    })
+  );
+  updateStepButtons();
+}
+
+function updateStepButtons() {
+  const left = state.revealedMask.filter((v) => !v).length;
+  $('revealNextBtn').disabled = left === 0;
+  $('revealAllBtn').disabled = left === 0;
+  $('revealNextBtn').textContent = left > 0 ? `揭曉下一題（餘 ${left} 題）` : '七味已全數揭曉';
+}
+
+function revealNextOne() {
+  const idx = state.revealedMask.findIndex((v) => !v);
+  if (idx === -1) return;
+  state.revealedMask[idx] = true;
+  audio.cue('stepReveal');
+  renderAnswerCards({ justRevealedIdx: idx });
+}
+
+// ─── 首頁細緻鎏金微塵 ───
+function startHeroParticles() {
+  const canvas = $('heroCanvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const dots = Array.from({ length: 24 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.9 + Math.random() * 1.7,
+    vy: 0.00018 + Math.random() * 0.00026,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (document.hidden || state.screen !== 'home') return;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      d.y -= d.vy;
+      if (d.y < -0.05) {
+        d.y = 1.05;
+        d.x = Math.random();
+      }
+      const alpha = 0.16 + 0.28 * (0.5 + 0.5 * Math.sin(ts * 0.0014 + d.phase));
+      const x = d.x * w + Math.sin(ts * 0.0007 + d.phase) * 9;
+      ctx.beginPath();
+      ctx.arc(x, d.y * h, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(243, 222, 167, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function mountStaticArtwork() {
+  $('brandMark').innerHTML = LOTUS_SVG;
+  $('heroArtMount').innerHTML = HERO_ART_SVG;
+  document.querySelectorAll('.azulejo-band').forEach((el, idx) => {
+    el.innerHTML = makeAzulejoBandSVG(`azulejoTile-${idx}`);
+  });
+}
+
+function bindEvents() {
+  // iPad 同步解鎖音訊
+  document.addEventListener(
+    'click',
+    (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      audio.init();
+      const silentIds = ['soundToggle', 'finishBtn', 'chooseMusicBtn', 'previewMusicBtn'];
+      if (!silentIds.includes(btn.id) && !btn.dataset.tier) {
+        audio.cue('tap');
+      }
+    },
+    true
+  );
+
+  document.addEventListener('click', (e) => {
+    const drawer = $('settingsDrawer');
+    if (drawer.hidden) return;
+    if (!drawer.contains(e.target) && !$('settingsBtn').contains(e.target)) {
+      closeSettings();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!$('modalOverlay').hidden) closeModal();
+      else if (!$('readyOverlay').hidden) cancelReady();
+      else if (!$('settingsDrawer').hidden) closeSettings();
+      return;
+    }
+    if (state.screen === 'review' && !$('stepRevealActions').hidden && e.code === 'Space') {
+      e.preventDefault();
+      revealNextOne();
+    }
+  });
+
+  $('soundToggle').onclick = () => {
+    const muted = !audio.getState().muted;
+    audio.setMuted(muted);
+    $('soundToggle').textContent = muted ? '✕ 靜音中' : '♪ 聲音開啟';
+    $('soundToggle').setAttribute('aria-pressed', String(muted));
+    if (!muted) audio.cue('tap');
+  };
+
+  $('settingsBtn').onclick = () => {
+    const open = $('settingsDrawer').hidden;
+    if (!open) stopMusicPreview();
+    $('settingsDrawer').hidden = !open;
+    $('settingsBtn').setAttribute('aria-expanded', String(open));
+  };
+  $('closeSettingsBtn').onclick = closeSettings;
+
+  $('previewMusicBtn').onclick = () => {
+    if (state.previewTimer) {
+      stopMusicPreview();
+      return;
+    }
+    audio.init();
+    audio.startMusic();
+    $('previewMusicBtn').textContent = '停止試聽';
+    $('previewMusicBtn').setAttribute('aria-pressed', 'true');
+    state.previewTimer = setTimeout(() => {
+      stopMusicPreview();
+    }, 8000);
+  };
+
+  $('musicToggleBtn').onclick = () => {
+    const next = !audio.getState().musicOn;
+    audio.setMusicOn(next);
+    $('musicToggleBtn').textContent = next ? '背景音樂：開' : '背景音樂：關';
+    $('musicToggleBtn').setAttribute('aria-pressed', String(!next));
+  };
+
+  $('musicVolRange').oninput = (e) => {
+    const v = Number(e.target.value);
+    $('musicVolVal').textContent = `${v}%`;
+    audio.setMusicVol(v / 100);
+  };
+  $('fxVolRange').oninput = (e) => {
+    const v = Number(e.target.value);
+    $('fxVolVal').textContent = `${v}%`;
+    audio.setFxVol(v / 100);
+  };
+
+  $('chooseMusicBtn').onclick = () => $('musicFileInput').click();
+  $('musicFileInput').onchange = async (e) => {
+    const file = e.target.files?.[0];
+    if (file) await audio.loadCustomFile(file, state.running && !state.paused);
+    e.target.value = '';
+  };
+  $('resetMusicBtn').onclick = () => audio.resetTrack(state.running && !state.paused);
+
+  $('revealInstantBtn').onclick = () => {
+    prefs.revealMode = 'instant';
+    saveJSON(STORAGE_PREFS, prefs);
+    renderSettingsPresets();
+  };
+  $('revealStepBtn').onclick = () => {
+    prefs.revealMode = 'step';
+    saveJSON(STORAGE_PREFS, prefs);
+    renderSettingsPresets();
+  };
+
+  $('readyCancelBtn').onclick = cancelReady;
+  $('pauseBtn').onclick = togglePause;
+  $('quitBtn').onclick = () =>
+    openModal('確定結束本局？', '返回首頁後將終止目前倒數計時。', () => {
+      state.running = false;
+      state.paused = false;
+      stopAllTimers();
+      showScreen('home');
+    });
+  $('finishBtn').onclick = () => endRound(false);
+
+  $('revealNextBtn').onclick = revealNextOne;
+  $('revealAllBtn').onclick = () => {
+    state.revealedMask = Array(7).fill(true);
+    audio.cue('reveal');
+    renderAnswerCards();
+  };
+  $('backHomeBtn').onclick = () => showScreen('home');
+  $('replayBtn').onclick = () => prepareRound(state.tier);
+
+  $('modalCancel').onclick = closeModal;
+  $('modalConfirm').onclick = () => {
+    const fn = state.modalAction;
+    closeModal();
+    if (fn) fn();
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    audio.setVisibilityMuted(document.hidden);
+    if (!document.hidden && state.running && !state.paused) tickClock();
+  });
+
+  const fsBtn = $('fullscreenBtn');
+  if (!document.documentElement.requestFullscreen) {
+    fsBtn.hidden = true;
+  } else {
+    fsBtn.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        fsBtn.textContent = '不支援全螢幕';
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      fsBtn.textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕';
+    });
+  }
+}
+
+function boot() {
+  const tip = $('quicklookTip');
+  if (tip) tip.hidden = true;
+  mountStaticArtwork();
+  renderSettingsPresets();
+  renderHomeCards();
+  bindEvents();
+  startHeroParticles();
+}
+
+boot();
+
+})();
+  </script>
+</body>
+</html>
